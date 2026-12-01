@@ -978,3 +978,1222 @@ small { font-size: inherit; }
 
 /* 帯の中の電話番号: 見た目はそのまま、押せる範囲だけ上下に広げる（44px 以上） */
 .band-co-i a { display: inline-block; padding-block: 11px; margin-block: -11px; }
+
+/* ==== 2026-11-29 v6（試作）: プレミアムの見本（すみつぐ工務店）と同じ作りを、1画面目と料金の段に当てる。
+   文章と段の並びは v5 のまま。変えるのは見た目だけ。色は Flash の黄と墨のまま
+   見本から移す決めごと:
+   1) 1画面目は大きな写真が主役。見出しは箱に入れて写真の上に載せる（箱の下に硬い影）
+   2) 板は「太い線＋角丸16px＋ずらした色の影」。墨の面の上では線を白に
+   3) 段の見出しは中央に: 札 → 見出し（大事な言葉に色）→ 一文
+   4) ボタンは角丸の四角（丸い棒の形をやめる）＋下に落ちる影
+   5) 地の色を段ごとに替える（料金の段は墨の面）
+   6) 丸い札は1つだけ（見本の「現地調査 無料」と同じ置き方: 少し傾けて、線の上に重ねる） ==== */
+:root {
+  --v6-r: 16px;
+  --v6-night: #17130f;   /* 写真の暗い所と同じ、少し茶色に寄せた墨 */
+  --v6-deep: #a8830a;    /* 墨の面の上で、板の下にずらす影（黄を深くした色） */
+  --v6-cream: #fff3bf;
+}
+
+/* ---- ボタン: 角丸の四角 ---- */
+.btn { border-radius: 14px; }
+
+/* ---- 1画面目: 大きな写真の上に、箱に入れた見出し。右に見本のページを大きな枠で ---- */
+.top6 { --t6-copy: min(620px, 52vw); isolation: isolate; background: var(--v6-night); }
+.top6::after { content: none; }
+.t6-bg { position: absolute; inset: 0; z-index: -1; overflow: hidden; }
+.t6-bg img { inline-size: 100%; block-size: 100%; object-fit: cover; object-position: 30% 50%; }
+.t6-bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(23, 19, 15, 0.94) 0%, rgba(23, 19, 15, 0.82) 36%, rgba(23, 19, 15, 0.5) 64%, rgba(23, 19, 15, 0.62) 100%); }
+.top6 .top-in { display: flex; align-items: center; min-block-size: clamp(600px, calc(100vh - var(--hd-h)), 760px); padding-block: 48px 56px; }
+.top6 .top-copy { inline-size: var(--t6-copy); }
+.top6 .top-copy::before { content: none; }
+
+/* 見出し: 1行目は黄の小さな箱、2行目は白い大きな箱（「0円」に黄の帯） */
+.top6 h1 { display: grid; justify-items: start; gap: 12px; margin: 0; font-size: clamp(2.75rem, 5.2vw, 4.75rem); line-height: 1.12; }
+.top6 h1 > span:only-child { display: contents; }
+.hl6 { display: inline-block; padding: 0.14em 0.3em 0.18em; background: #fff; color: var(--ink); white-space: nowrap; box-shadow: 0 6px 0 rgba(0, 0, 0, 0.4); }
+.top6 h1 .top-sub { margin: 0; padding: 0.44em 0.62em 0.48em; background: var(--yellow); font-size: 0.4em; line-height: 1.2; }
+.top6 .top-main { margin-inline-start: 0.4em; font-size: 1em; line-height: 1.12; }
+.top6 .top-main .mk { color: inherit; background: linear-gradient(transparent 62%, var(--yellow) 62%, var(--yellow) 94%, transparent 94%); }
+/* 比べる用の別の案。a: 2行目が黄の箱／b: 2行とも白い箱 */
+[data-v~="a"] .top6 h1 .top-sub, [data-v~="b"] .top6 h1 .top-sub { background: #fff; }
+[data-v~="a"] .top6 .top-main { background: var(--yellow); }
+[data-v~="a"] .top6 .top-main .mk { background: none; }
+
+/* 値段: 上下に細い線。右の端に丸い札を重ねる */
+.t6-obi { position: relative; display: flex; align-items: center; inline-size: fit-content; max-inline-size: 100%; margin-block-start: 30px; padding: 16px 138px 14px 0; border-block: 1px solid rgba(255, 255, 255, 0.5); }
+.top6 .top-price { margin: 0; }
+.top6 .top-price .n { font-size: clamp(4rem, 6.4vw, 5.75rem); }
+.top6 .top-terms { position: absolute; inset-inline-end: 6px; inset-block-start: 50%; margin: 0; transform: translateY(-50%); }
+.top6 .t6-stamp { display: grid; place-content: center; justify-items: center; inline-size: 118px; aspect-ratio: 1; padding: 0; border-radius: 50%; background: #fff; color: var(--ink); box-shadow: inset 0 0 0 4px var(--yellow), 0 6px 0 rgba(0, 0, 0, 0.4); font: 800 1rem/1.2 var(--font-head); font-feature-settings: "palt"; text-align: center; }
+.t6-stamp small { font-size: 0.75rem; line-height: 1.3; }
+.t6-stamp b { font-size: 1.875rem; line-height: 1.15; }
+
+/* ボタンと制作実績の札を横に並べる */
+.top6 .top-cta { margin-block-start: 26px; gap: 12px; }
+.top6 .top-lead { font-weight: 700; }
+.t6-act { display: flex; flex-wrap: wrap; align-items: stretch; gap: 16px; }
+.top6 .btn--l { padding-inline: 30px; }
+.top6 .top-live { position: static; display: grid; align-content: center; padding: 9px 18px 10px; border-radius: 14px; font-size: 0.8125rem; line-height: 1.45; box-shadow: 0 6px 0 rgba(0, 0, 0, 0.4); transition: transform 0.12s, box-shadow 0.12s; }
+.top6 .top-live strong { font-size: 1rem; white-space: nowrap; }
+.top6 .top-live i { background: var(--ink); color: var(--yellow); }
+.top6 .top-live:hover { transform: translateY(2px); box-shadow: 0 4px 0 rgba(0, 0, 0, 0.4); }
+
+/* 見本のページ: 白い太い線の枠＋黄をずらした影。パソコンの枠は下へはみ出して切れる（ページが下に続いている） */
+.t6-dev { position: absolute; z-index: 1; inset-block: 44px 0; inset-inline-start: calc(var(--pad) + var(--t6-copy) + 88px); inset-inline-end: max(24px, calc(var(--pad) - 96px)); }
+.t6-pc, .fee6 .f2-pc { position: relative; overflow: hidden; border: 3px solid #fff; border-radius: 14px; background: #fff; box-shadow: 10px 10px 0 var(--yellow); }
+.t6-pc::before, .fee6 .f2-pc::before { /* ブラウザの頭（丸3つ） */
+  content: ""; display: block; block-size: 24px; border-block-end: 1px solid #e2e2e2;
+  background:
+    radial-gradient(circle, #cfcfcf 4px, transparent 4.6px) 10px 50% / 12px 12px no-repeat,
+    radial-gradient(circle, #cfcfcf 4px, transparent 4.6px) 28px 50% / 12px 12px no-repeat,
+    radial-gradient(circle, #cfcfcf 4px, transparent 4.6px) 46px 50% / 12px 12px no-repeat,
+    #f6f6f6;
+}
+.t6-pc img, .t6-sp img { display: block; inline-size: 100%; block-size: auto; }
+.t6-sp, .fee6 .f2-sp { position: absolute; overflow: hidden; border: 3px solid #fff; border-radius: 24px; background: #000; box-shadow: 8px 8px 0 var(--yellow); }
+.t6-sp { inset-inline-start: -52px; inset-block-end: 36px; inline-size: 32%; }
+
+/* ---- 少し狭いパソコン: 文字の幅を広めに取り、値段の行と丸い札を小さく ---- */
+@media (min-width: 900px) and (max-width: 1199px) {
+  .top6 { --t6-copy: min(620px, 56vw); }
+  .t6-dev { inset-block: 50% auto; inset-inline-start: calc(var(--pad) + var(--t6-copy) + 64px); transform: translateY(-54%); }
+  .t6-pc { max-block-size: 540px; }
+  .t6-sp { inset-inline-start: -36px; inset-block-end: -34px; }
+  .t6-obi { padding-inline-end: 112px; }
+  .top6 .top-price .m { font-size: 1.125rem; }
+  .top6 .top-price .t { font-size: 0.875rem; }
+  .top6 .t6-stamp { inline-size: 100px; }
+  .t6-stamp small { font-size: 0.6875rem; }
+  .t6-stamp b { font-size: 1.5rem; }
+}
+
+/* ---- 900px 未満: 上に見本のページ、下に文字 ---- */
+@media (max-width: 899px) {
+  .top6 { --t6-copy: 100%; }
+  .t6-bg::after { background: linear-gradient(180deg, rgba(23, 19, 15, 0.4) 0%, rgba(23, 19, 15, 0.72) 50%, var(--v6-night) 100%); }
+  .top6 .top-in { flex-direction: column; align-items: stretch; min-block-size: 0; padding-block: 32px 48px; }
+  .top6 .top-copy { position: relative; z-index: 2; inline-size: auto; max-inline-size: 640px; }
+  .t6-dev { position: relative; inset: auto; order: -1; block-size: 340px; max-inline-size: 640px; margin-block-end: -24px; }
+  .t6-pc { position: absolute; inset-inline: 12% 0; inset-block-start: 0; max-block-size: 100%; }
+  .t6-sp { inset-inline-start: 0; inset-block-end: 40px; inline-size: 22%; }
+}
+
+/* ---- スマホ: 1画面目を画面の高さいっぱいにし、見本のページが空いた所を埋める ---- */
+@media (max-width: 760px) {
+  .t6-bg { inset: 0 0 auto 0; block-size: 64%; }
+  .t6-bg img { object-position: 38% 50%; }
+  .t6-bg::after { background: linear-gradient(180deg, rgba(23, 19, 15, 0.34) 0%, rgba(23, 19, 15, 0.6) 56%, var(--v6-night) 100%); }
+  .top6 .top-in { flex: 1; flex-direction: column; align-items: stretch; min-block-size: 0; margin: 0; padding: 22px var(--gutter) calc(24px + 76px + env(safe-area-inset-bottom)); }
+  .top6 .top-in::before { content: none; }
+  .t6-dev { flex: 1 1 auto; block-size: auto; min-block-size: 240px; margin-block-end: -30px; }
+  .t6-pc { border-width: 2px; border-radius: 10px; box-shadow: none; }
+  .t6-pc::before { block-size: 15px; background-size: 8px 8px, 8px 8px, 8px 8px, auto; background-position: 7px 50%, 19px 50%, 31px 50%, 0 0; }
+  .t6-sp { inset-block-end: 52px; inline-size: 27%; border-width: 2px; border-radius: 15px; box-shadow: 5px 5px 0 var(--yellow); }
+  .top6 h1 { gap: 8px; font-size: min(3.125rem, 12.6vw); }
+  .hl6 { box-shadow: 0 4px 0 rgba(0, 0, 0, 0.4); }
+  .t6-obi { flex-direction: column; align-items: flex-start; gap: 10px; inline-size: 100%; margin-block-start: 18px; padding: 12px 0 13px; }
+  .top6 .top-price .n { font-size: min(3.625rem, 14.8vw); }
+  .top6 .top-terms { position: static; transform: none; }
+  .top6 .t6-stamp { display: inline-flex; gap: 0; inline-size: auto; aspect-ratio: auto; padding: 8px 14px; border-radius: 999px; background: var(--yellow); box-shadow: none; font-size: 0.875rem; line-height: 1; }
+  .t6-stamp small, .t6-stamp b { font-size: inherit; line-height: inherit; }
+}
+
+/* ---- 1画面目の動き（見本と同じ出方: 写真はゆっくり引く・見出しの箱は左から・丸い札は弾んで出る） ---- */
+@media (prefers-reduced-motion: no-preference) {
+  .t6-bg img { animation: t6-zoom 14s ease-out both; }
+  .top6 .hl6 { animation: t6-hl 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .top6 .top-main { animation-delay: 160ms; }
+  .t6-obi { animation: t6-up 700ms cubic-bezier(0.2, 0.7, 0.2, 1) 360ms both; }
+  .top6 .top-cta { animation: t6-up 700ms cubic-bezier(0.2, 0.7, 0.2, 1) 480ms both; }
+  .t6-pc { animation: t6-up 900ms cubic-bezier(0.2, 0.7, 0.2, 1) 200ms both; }
+  .t6-sp { animation: t6-up 900ms cubic-bezier(0.2, 0.7, 0.2, 1) 420ms both; }
+  .top6 .t6-stamp { animation: t6-pop 600ms cubic-bezier(0.3, 1.5, 0.5, 1) 820ms both; }
+}
+@keyframes t6-zoom { from { transform: scale(1.12); } to { transform: scale(1); } }
+@keyframes t6-hl { from { opacity: 0; transform: translateX(-48px); clip-path: inset(0 100% 0 0); } to { opacity: 1; transform: none; clip-path: inset(-10px -10px -12px -10px); } }
+@keyframes t6-up { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
+@keyframes t6-pop { from { opacity: 0; transform: scale(0.3) rotate(-18deg); } to { opacity: 1; transform: none; } }
+
+/* ---- 料金: 墨の面。板は白い太い線＋ずらした影。頭は黄の帯 ---- */
+.fee6 { --f2-sub: #5b5b5b; --f2-line: #dcd8cc; background: var(--ink); color: #fff; padding-block: clamp(64px, 9vw, 116px); }
+.fee6 a:focus-visible { outline-color: var(--yellow); }
+.fee6 .f2-label { background: var(--yellow); color: var(--ink); }
+.fee6 .f2-head h2 { color: #fff; }
+.fee6 .f2-mark { padding: 0; background: none; color: var(--yellow); }
+.fee6 .f2-lead { color: #fff; font-weight: 700; }
+
+.fee6 .f2-devices::before { content: none; }
+.fee6 .f2-pc { padding: 0; }
+.fee6 .f2-pc::after { content: none; }
+.fee6 .f2-pc img { border-radius: 0; }
+.fee6 .f2-sp { inset-inline-end: 0; inset-block-end: -22px; inline-size: 27%; padding: 0; border-radius: 22px; }
+.fee6 .f2-sp img { border-radius: 0; }
+.fee6 .f2-show figcaption { margin-block-start: 46px; color: #fff; font-weight: 700; }
+.fee6 .f2-show figcaption b { color: var(--yellow); }
+
+.fee6 .f2-plans { gap: 0 clamp(10px, 2.2vw, 28px); }
+.fee6 .f2-plan { color: var(--ink); border: 3px solid #fff; border-radius: var(--v6-r); box-shadow: 7px 7px 0 var(--v6-deep); }
+.fee6 .f2-top { padding: 0 0 clamp(14px, 1.8vw, 24px); background: #fff; color: var(--ink); }
+.fee6 .f2-name { padding: 11px 8px 10px; background: var(--yellow); border-block-end: 3px solid var(--ink); font-size: clamp(0.9375rem, 0.75rem + 0.8vw, 1.375rem); }
+.fee6 .f2-price { margin-block-start: clamp(12px, 1.8vw, 22px); color: var(--ink); }
+.fee6 .f2-price small { color: var(--f2-sub); }
+.fee6 .f2-price b { font-size: clamp(1.5rem, 0.6rem + 4vw, 4rem); }
+.fee6 .f2-desc { background: var(--v6-cream); font-weight: 700; }
+.fee6 .f2-spec > div + div { border-block-start: 2px dotted var(--f2-line); }
+.fee6 .f2-spec > div:first-child { border-block-start: 0; }
+.fee6 .f2-sample dt { background: var(--ink); color: var(--yellow); }
+
+.fee6 .f2-incl { margin-block-start: clamp(30px, 3.6vw, 44px); background: none; border: 2px solid #fff; border-radius: var(--v6-r); }
+.fee6 .f2-incl h3 { color: var(--yellow); }
+.fee6 .f2-incl li { font-weight: 700; }
+.fee6 .f2-incl .ic { background: var(--yellow); color: var(--ink); }
+.fee6 .fee-note, .fee6 .fee-terms { color: #d9d4c8; }
+.fee6 .fee-terms a { color: #fff; }
+
+@media (max-width: 760px) {
+  .fee6 .f2-pc { border-width: 2px; border-radius: 10px; box-shadow: 7px 7px 0 var(--yellow); }
+  .fee6 .f2-pc::before { block-size: 15px; background-size: 8px 8px, 8px 8px, 8px 8px, auto; background-position: 7px 50%, 19px 50%, 31px 50%, 0 0; }
+  .fee6 .f2-sp { border-width: 2px; border-radius: 15px; box-shadow: 6px 6px 0 var(--yellow); inset-block-end: -16px; }
+  .fee6 .f2-plan { border-width: 2px; border-radius: 12px; box-shadow: 4px 4px 0 var(--v6-deep); }
+  .fee6 .f2-top { padding: 0 0 14px; }
+  .fee6 .f2-name { padding: 8px 2px 7px; border-block-end-width: 2px; }
+  .fee6 .f2-price b { font-size: min(1.375rem, 5.6vw); }
+}
+@media (max-width: 360px) {
+  .fee6 .f2-price b { font-size: 5vw; }
+}
+
+/* ==== 2026-12-01 v6b: 残りの段にも見本と同じ作りを広げる（本人「進めて。全然映えてない、デザイン性なし」）
+   文章と段の並びは変えない。決めごと:
+   - 段ごとに地の色を替える: お悩み=白／特徴=黄／見本=薄い黄／制作実績=白＋黄の台／料金=墨／流れ=白／質問=薄い黄／相談=黄／締め=写真
+   - 板は「墨の太い線＋角丸16px＋ずらした硬い影」。段の見出しは中央・大きく・下に帯
+   - 段ごとに違う見せ方: 特徴=大きな番号／流れ=矢印でつなぐ／制作実績=段違いのスマホ／お悩み=答えの黒い板 ==== */
+:root { --v6-y: clamp(64px, 9vw, 120px); --v6-line: 3px; }
+
+.worry, .feat, .stage, .real, .flow, .faq, .first-sec { padding-block: var(--v6-y); }
+
+/* 段の見出し: 中央・大きく。文字の下に帯、その下に短い棒 */
+.worry h2, .feat h2, .stage-h, .flow h2, .faq h2 { text-align: center; font-size: clamp(1.875rem, 1.2rem + 3vw, 3.25rem); line-height: 1.3; }
+.worry h2 > span, .stage-h > span, .flow h2 > span, .faq h2 > span { background: linear-gradient(transparent 64%, var(--yellow) 64%, var(--yellow) 92%, transparent 92%); padding-inline: 0.12em; }
+.feat h2 > span { background: linear-gradient(transparent 64%, #fff 64%, #fff 92%, transparent 92%); padding-inline: 0.12em; }
+.worry h2::after, .feat h2::after, .stage-h::after, .flow h2::after, .faq h2::after { content: ""; display: block; inline-size: 64px; block-size: 8px; margin: 18px auto 0; background: var(--ink); }
+.stage-lead, .flow-lead { text-align: center; color: var(--ink); font-weight: 700; margin-block-start: 14px; }
+
+/* ---- お悩み: 白の面。板は墨の線＋黄の影。答えは黒い大きな板 ---- */
+.worry h2 { margin-block-end: clamp(28px, 3.6vw, 44px); }
+.worry-list { gap: 20px 24px; }
+.worry-list li { grid-template-columns: 36px minmax(0, 1fr); column-gap: 14px; align-items: center; padding: 20px 22px; border: var(--v6-line) solid var(--ink); border-radius: var(--v6-r); box-shadow: 6px 6px 0 var(--yellow); }
+.worry-list .ic { inline-size: 36px; block-size: 36px; padding: 7px; }
+.worry-list p { font-size: clamp(1rem, 0.95rem + 0.3vw, 1.1875rem); padding: 0; }
+.worry-ans { margin-block-start: 76px; border-radius: 20px; box-shadow: 10px 10px 0 var(--yellow); padding: clamp(30px, 4.4vw, 60px) clamp(18px, 3.4vw, 44px); }
+.worry-ans::before { inset-block-start: -52px; inset-inline-start: calc(50% - 30px); border-inline-width: 30px; border-block-start: 30px solid var(--ink); }
+.worry-ans-t { font-size: clamp(1.5rem, 0.9rem + 2.8vw, 3rem); line-height: 1.35; }
+.worry-ans-s { margin-block-start: 16px; display: inline-block; padding: 8px 20px; background: var(--yellow); color: var(--ink); font: 800 clamp(1rem, 0.9rem + 0.6vw, 1.375rem)/1.4 var(--font-head); font-feature-settings: "palt"; }
+
+/* ---- 特徴: 黄の面。白い板に大きな番号 ---- */
+.feat { background: var(--yellow); }
+.feat h2 { margin-block-end: clamp(30px, 3.8vw, 48px); }
+.feat-list { counter-reset: feat; gap: 24px; }
+.feat-i { position: relative; counter-increment: feat; padding: 28px 22px 30px; border: var(--v6-line) solid var(--ink); border-radius: var(--v6-r); box-shadow: 7px 7px 0 var(--ink); }
+.feat-i::before { content: "0" counter(feat); position: absolute; inset-block-start: 18px; inset-inline-end: 18px; font: 800 3.5rem/1 var(--font-head); color: var(--yellow); -webkit-text-stroke: 2px var(--ink); letter-spacing: -0.02em; }
+.feat-ic { inline-size: 64px; block-size: 64px; background: var(--ink); color: var(--yellow); }
+.feat-ic .ic { inline-size: 32px; block-size: 32px; }
+.feat-i h3 { font-size: clamp(1.1875rem, 1.05rem + 0.6vw, 1.5rem); padding-block-end: 10px; border-block-end: 3px solid var(--yellow); }
+
+/* ---- 見本: 薄い黄の面。業種の札は太い線、選んだ札は黄 ---- */
+.stage { background: var(--cream); }
+.stage-h { margin-block-end: 0; }
+.stage-lead { margin-block-end: clamp(26px, 3.4vw, 40px); }
+.pk { border: var(--v6-line) solid var(--ink); border-radius: var(--v6-r); box-shadow: 5px 5px 0 var(--ink); background: #fff; }
+.pk img { border-block-end: var(--v6-line) solid var(--ink); }
+.pk:hover { transform: translate(2px, 2px); box-shadow: 3px 3px 0 var(--ink); }
+.pk[aria-pressed="true"] { background: var(--yellow); color: var(--ink); border-color: var(--ink); transform: translate(5px, 5px); box-shadow: none; }
+.pk-name { font-size: 1.0625rem; }
+.shows { margin-block-start: 34px; padding: clamp(22px, 3.4vw, 44px); background: #fff; border: var(--v6-line) solid var(--ink); border-radius: 20px; box-shadow: 9px 9px 0 var(--ink); }
+.tag-id h3 { font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.125rem); }
+.tag-price { border-block-start: 3px solid var(--ink); }
+.tag-price dt { font-weight: 700; color: var(--ink); }
+.tag-plan { border-radius: 8px; }
+.tag-yen .yen { font-size: clamp(2.75rem, 4.6vw, 4.25rem); background: linear-gradient(transparent 66%, var(--yellow) 66%, var(--yellow) 94%, transparent 94%); }
+.tag-act .btn { box-shadow: 0 5px 0 var(--ink); }
+
+/* ---- 制作実績: 白の面。スマホは段違いに並べて黄の台に載せる ---- */
+@media (min-width: 761px) { .live { grid-template-columns: minmax(0, 360px) minmax(0, 1fr); } }
+.live-id h2 { font-size: clamp(1.875rem, 1.2rem + 3vw, 3.25rem); line-height: 1.3; background: linear-gradient(transparent 64%, var(--yellow) 64%, var(--yellow) 92%, transparent 92%); padding-inline: 0.12em; margin-inline-start: -0.12em; }
+.live-id h3 { font-size: clamp(1.625rem, 1.3rem + 1.4vw, 2.375rem); line-height: 1.2; }
+.live-on { border-radius: 8px; background: var(--ink); color: var(--yellow); font-size: 0.9375rem; padding: 8px 14px 8px 12px; }
+.live-act .btn { box-shadow: 0 5px 0 var(--ink); }
+.pages { position: relative; isolation: isolate; padding: 30px clamp(14px, 2vw, 26px) 26px; }
+.pages::before { content: ""; position: absolute; z-index: -1; inset: 22% 0 0; background: var(--yellow); border: var(--v6-line) solid var(--ink); border-radius: 20px; box-shadow: 9px 9px 0 var(--ink); }
+.pg-ph { border: var(--v6-line) solid var(--ink); padding: 0; overflow: hidden; box-shadow: 5px 5px 0 var(--ink); }
+.pg-ph img { border-radius: 0; display: block; }
+.pg-name { text-decoration: none; background: #fff; border: 2px solid var(--ink); border-radius: 8px; padding: 5px 10px; min-block-size: 30px; }
+@media (min-width: 761px) {
+  .pages li:nth-child(even) { transform: translateY(-26px); }
+}
+
+/* ---- 流れ: 白の面。番号は大きな黄の丸、板を矢印でつなぐ ---- */
+.flow h2 { margin-block-end: 0; }
+.flow-lead { margin-block-end: clamp(52px, 5vw, 64px); }
+.flow-list { gap: 28px; }
+.flow-i { padding: 50px 22px 28px; border: var(--v6-line) solid var(--ink); border-radius: var(--v6-r); box-shadow: 7px 7px 0 var(--yellow); }
+.flow-n { inset-block-start: -32px; inset-inline-start: 18px; inline-size: 64px; block-size: 64px; background: var(--yellow); color: var(--ink); border: var(--v6-line) solid var(--ink); box-shadow: 4px 4px 0 var(--ink); font-size: 2rem; }
+.flow-i h3 { font-size: clamp(1.1875rem, 1.05rem + 0.6vw, 1.5rem); }
+@media (min-width: 1100px) {
+  .flow-i:not(:last-child)::after { content: ""; position: absolute; inset-block-start: 50%; inset-inline-end: -27px; margin-block-start: -12px; border-block: 12px solid transparent; border-inline-start: 14px solid var(--ink); }
+}
+.prep { margin-block-start: clamp(34px, 4vw, 52px); background: var(--ink); color: #fff; border-radius: 20px; box-shadow: 9px 9px 0 var(--yellow); padding: clamp(24px, 3.2vw, 40px) clamp(18px, 3vw, 40px); }
+.prep h3 { color: var(--yellow); font-size: clamp(1.1875rem, 1rem + 0.8vw, 1.625rem); }
+.prep .send-ic { color: var(--ink); }
+.prep .send-list small { color: #e4e4e4; }
+
+/* ---- よくある質問: 薄い黄の面。まん中に1列 ---- */
+.faq { display: block; background: var(--cream); }
+.faq h2 { margin-block-end: clamp(28px, 3.6vw, 44px); }
+.faq-list { max-inline-size: 900px; margin-inline: auto; gap: 16px; }
+.faq-i { border: var(--v6-line) solid var(--ink); border-radius: var(--v6-r); box-shadow: 5px 5px 0 var(--ink); }
+.faq-i summary { min-block-size: 72px; font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem); grid-template-columns: 40px minmax(0, 1fr) 20px; }
+.faq-i summary::before { inline-size: 40px; block-size: 40px; background: var(--yellow); color: var(--ink); border: 2px solid var(--ink); font: 800 1.125rem/1 var(--font-head); }
+.faq-a { grid-template-columns: 40px minmax(0, 1fr); }
+.faq-a::before { inline-size: 40px; block-size: 40px; background: var(--ink); color: var(--yellow); font: 800 1.125rem/1 var(--font-head); }
+
+/* ---- かんたん相談: 黄の面に、太い線の大きな板 ---- */
+.first-sec { background: var(--yellow); }
+.first { border: var(--v6-line) solid var(--ink); border-radius: 22px; box-shadow: 10px 10px 0 var(--ink); }
+.first-h { font-size: clamp(1.75rem, 1.2rem + 2.4vw, 2.75rem); color: var(--yellow); }
+.first-bar p { font-weight: 700; color: #fff; }
+.opt, .q-change, .q-copy { border-radius: 10px; }
+
+/* ---- 締め: 1画面目と同じ写真を敷く。電話とQRの板は黄の影 ---- */
+.ask { background: linear-gradient(rgba(23, 19, 15, 0.86), rgba(23, 19, 15, 0.93)), url("img/t6-room-900.webp") center / cover no-repeat var(--v6-night); }
+.ask h2 { font-size: clamp(2.125rem, 1.2rem + 3.6vw, 4rem); line-height: 1.25; }
+.ask-tel { border-radius: var(--v6-r); box-shadow: 7px 7px 0 var(--yellow); }
+.ask-qr { border-radius: var(--v6-r); box-shadow: 7px 7px 0 var(--yellow); }
+.ft { background: var(--v6-night); padding-block-start: 0; }
+
+/* ---- スマホ: 影を小さく。番号や矢印は詰める ---- */
+@media (max-width: 760px) {
+  :root { --v6-line: 2.5px; }
+  .worry-list li { padding: 14px 14px; box-shadow: 4px 4px 0 var(--yellow); }
+  .worry-ans { margin-block-start: 60px; box-shadow: 6px 6px 0 var(--yellow); }
+  .worry-ans::before { inset-block-start: -42px; inset-inline-start: calc(50% - 22px); border-inline-width: 22px; border-block-start-width: 22px; }
+  .feat-list { gap: 16px; }
+  .feat-i { box-shadow: 5px 5px 0 var(--ink); padding: 20px 16px 22px; }
+  .feat-i::before { font-size: 2.5rem; inset-block-start: 14px; inset-inline-end: 12px; -webkit-text-stroke-width: 1.5px; }
+  .feat-i h3 { padding-inline-end: 62px; min-block-size: 44px; }
+  .feat-ic { inline-size: 52px; block-size: 52px; }
+  .feat-ic .ic { inline-size: 26px; block-size: 26px; }
+  .pk { box-shadow: 4px 4px 0 var(--ink); }
+  .pk[aria-pressed="true"] { transform: translate(4px, 4px); }
+  .shows { padding: 18px 14px 22px; box-shadow: 6px 6px 0 var(--ink); }
+  .pages { padding: 0; }
+  .pages::before { content: none; }
+  .flow-list { gap: 44px 16px; }
+  .flow-i { box-shadow: 5px 5px 0 var(--yellow); }
+  .prep { box-shadow: 6px 6px 0 var(--yellow); }
+  .faq-i { box-shadow: 4px 4px 0 var(--ink); }
+  .first { box-shadow: 6px 6px 0 var(--ink); }
+  .ask-tel, .ask-qr { box-shadow: 5px 5px 0 var(--yellow); }
+}
+@media (max-width: 1199px) and (min-width: 761px) {
+  .pages { padding-inline: 10px; gap: 8px; }
+  .pg-name { padding: 4px 5px; font-size: 0.6875rem; letter-spacing: -0.02em; max-inline-size: 100%; }
+}
+@media (max-width: 360px) {
+  .feat-i::before { font-size: 1.75rem; inset-block-start: 10px; inset-inline-end: 10px; -webkit-text-stroke-width: 1px; }
+  .feat-i h3 { padding-inline-end: 0; padding-block-start: 22px; font-size: 1.0625rem; }
+}
+
+/* ==== 2026-12-01 v7: 1画面目を、生成した写真（カフェの店主）が主役の明るい作りに。本人「LPと見本の違いは写真。映える写真を生成して」 ==== */
+.top7 { background: #fbf7ec; color: var(--ink); }
+.top7 .t6-bg img { object-position: 82% 18%; }
+.top7 .t6-bg::after { background: linear-gradient(90deg, #fffdf6 0%, rgba(255, 253, 246, 0.95) 30%, rgba(255, 253, 246, 0.6) 46%, rgba(255, 253, 246, 0) 60%); }
+.top7 .top-in { min-block-size: clamp(620px, calc(100vh - var(--hd-h)), 800px); }
+.top7 .hl6 { box-shadow: 0 6px 0 rgba(0, 0, 0, 0.14); }
+.top7 h1 .top-sub { background: var(--ink); color: #fff; }
+.top7 .top-main { background: var(--yellow); font-size: 1.12em; }
+.top7 .top-main .mk { background: none; }
+.top7 .t6-obi { border-block: 2px solid var(--ink); }
+.top7 .top-price, .top7 .top-price span, .top7 .top-lead { color: var(--ink); }
+.top7 .t6-stamp { background: var(--ink); color: #fff; box-shadow: inset 0 0 0 4px var(--yellow), 0 6px 0 rgba(0, 0, 0, 0.14); }
+.top7 .t6-stamp b { color: var(--yellow); }
+.top7 .top-live { border: 2px solid var(--ink); box-shadow: 0 5px 0 rgba(0, 0, 0, 0.14); }
+.top7 .t6-dev { inset-block: auto 34px; inset-inline-start: calc(var(--pad) + var(--t6-copy) + 34px); inset-inline-end: auto; inline-size: 178px; }
+.top7 .t6-sp { position: relative; inset: auto; inline-size: 100%; border: 5px solid #111; border-radius: 26px; box-shadow: 0 28px 50px rgba(40, 30, 10, 0.35); rotate: -5deg; }
+.p7-strip { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 2vw, 28px); padding: 0 var(--pad); margin-block-start: -54px; }
+.p7-strip img { inline-size: 100%; block-size: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 20px; border: 6px solid #fff; box-shadow: 0 22px 44px rgba(40, 30, 10, 0.2); }
+.p7-strip img:nth-child(2) { transform: translateY(26px); }
+.worry { padding-block-start: calc(var(--v6-y) + 10px); }
+@media (min-width: 900px) and (max-width: 1199px) {
+  .top7 .t6-dev { inset-block: auto 84px; transform: none; inline-size: 118px; inset-inline-start: calc(var(--pad) + var(--t6-copy) + 6px); }
+}
+@media (max-width: 899px) {
+  .top7 .t6-bg::after { background: linear-gradient(180deg, rgba(251, 247, 236, 0) 30%, rgba(251, 247, 236, 0.9) 52%, #fbf7ec 62%); }
+  .top7 .t6-bg img { object-position: 78% 0; block-size: 62%; }
+  .top7 .t6-dev { position: relative; inset: auto; inline-size: auto; block-size: 300px; }
+  .top7 .t6-sp { position: absolute; inset-inline-start: 0; inset-block-end: 30px; inline-size: 104px; border-width: 3px; border-radius: 16px; }
+}
+@media (max-width: 760px) {
+  .top7 .t6-bg { block-size: 60%; }
+  .top7 .t6-bg img { block-size: 100%; }
+  .top7 .t6-bg::after { background: linear-gradient(180deg, rgba(251, 247, 236, 0) 44%, #fbf7ec 96%); }
+  .top7 .t6-dev { min-block-size: 250px; margin-block-end: -10px; }
+  .top7 .t6-sp { inline-size: 88px; box-shadow: 0 14px 26px rgba(40, 30, 10, 0.35); }
+  .top7 .t6-stamp { background: var(--ink); color: var(--yellow); }
+  .top7 .top-main { font-size: 1em; margin-inline-start: 0.3em; }
+  .p7-strip { grid-template-columns: repeat(3, 62vw); overflow-x: auto; margin-block-start: 0; padding-block: 18px 30px; background: #fbf7ec; scroll-snap-type: x mandatory; }
+  .p7-strip img { scroll-snap-align: center; border-width: 4px; border-radius: 14px; }
+  .p7-strip img:nth-child(2) { transform: none; }
+}
+
+/* ==== 2026-12-01 v8: 写真を「敷く」のをやめ、店主の写真と、その店の見本のページを組にして見せる（本人「写真を使っているだけで活用されてない」） ==== */
+.top7 { background: radial-gradient(ellipse 60% 80% at 78% 50%, #fff3bf 0%, #fbf7ec 62%); }
+.top7 .t6-bg::after { content: none; }
+.top7 .t6-dev.p8 { inset-block: 34px 34px; inset-inline-start: calc(var(--pad) + var(--t6-copy) + 64px); inset-inline-end: var(--pad); inline-size: auto; display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); gap: 30px 34px; isolation: isolate; }
+.p8::before { content: ""; position: absolute; z-index: -1; inset: 10% -9% 6% 14%; border-radius: 50%; background: var(--yellow); }
+.p8-c { position: relative; margin: 0; min-block-size: 0; }
+.p8-c > img:first-child { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; border-radius: 26px; border: 6px solid #fff; box-shadow: 0 24px 48px rgba(40, 30, 10, 0.24); }
+.p8-a { grid-row: 1 / span 2; margin-block: 34px; }
+.p8-a > img:first-child { object-position: 74% 50%; }
+.p8-b > img:first-child { object-position: 72% 30%; }
+.p8-d > img:first-child { object-position: 62% 30%; }
+.p8-m { position: absolute; inset-inline-end: -18px; inset-block-end: -16px; inline-size: 31%; block-size: auto; aspect-ratio: 360 / 658; object-fit: cover; object-position: top; border: 4px solid #111; border-radius: 16px; background: #000; box-shadow: 0 16px 30px rgba(40, 30, 10, 0.4); }
+.p8-a .p8-m { inline-size: 36%; inset-inline-end: -22px; inset-block-end: 26px; }
+.p8-b .p8-m { inset-inline: -20px auto; }
+
+/* 見本の板: その業種の店主の写真を、パソコンの画面の右上に重ねる */
+.dev .own { position: absolute; z-index: 3; inset-inline-end: 0; inset-block-start: -7%; inline-size: 31%; aspect-ratio: 1; border-radius: 50%; overflow: hidden; border: 6px solid #fff; box-shadow: 0 14px 30px rgba(40, 30, 10, 0.3); }
+.dev .own img { inline-size: 100%; block-size: 100%; object-fit: cover; }
+.show[data-panel="飲食店"] .own img { object-position: 78% 30%; }
+.show[data-panel="美容・サロン"] .own img { object-position: 80% 30%; }
+.show[data-panel="整体・治療院"] .own img { object-position: 64% 20%; }
+.show[data-panel="工務店・リフォーム"] .own img { object-position: 50% 20%; }
+
+/* 締め: カフェの店主の写真を右に置く */
+.ask { background: linear-gradient(90deg, #17130f 0%, rgba(23, 19, 15, 0.94) 42%, rgba(23, 19, 15, 0.2) 78%), url("img/p-hero-1536.webp") 100% 22% / cover no-repeat #17130f; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .p8-c { animation: t6-up 800ms cubic-bezier(0.2, 0.7, 0.2, 1) 200ms both; }
+  .p8-b { animation-delay: 340ms; }
+  .p8-d { animation-delay: 480ms; }
+}
+@media (min-width: 900px) and (max-width: 1199px) {
+  .top7 .t6-dev.p8 { inset-block: 60px 60px; inset-inline-start: calc(var(--pad) + var(--t6-copy) + 30px); gap: 18px 20px; transform: none; }
+  .p8-c > img:first-child { border-width: 4px; border-radius: 18px; }
+  .p8-m { border-width: 3px; border-radius: 11px; inset-inline-end: -10px; }
+}
+@media (max-width: 899px) {
+  .top7 .t6-dev.p8 { position: relative; inset: auto; block-size: 330px; gap: 14px 16px; margin-block-end: 22px; }
+  .p8-a { margin-block: 14px; }
+  .p8-c > img:first-child { border-width: 4px; border-radius: 16px; }
+  .p8-m { border-width: 3px; border-radius: 10px; inset-inline-end: -8px; inset-block-end: -8px; }
+  .p8-a .p8-m { inset-inline-end: -8px; inset-block-end: 14px; }
+  .p8-b .p8-m { inset-inline: -8px auto; }
+  .ask { background: linear-gradient(180deg, rgba(23, 19, 15, 0.9), rgba(23, 19, 15, 0.96)), url("img/p-hero-900.webp") 80% 20% / cover no-repeat #17130f; }
+}
+@media (max-width: 760px) {
+  .top7 .t6-dev.p8 { flex: 1 1 auto; block-size: auto; min-block-size: 300px; margin-block-end: 22px; }
+  .dev .own { border-width: 4px; inline-size: 30%; }
+}
+
+/* ==== 2026-12-01 v9: 大手サイトの調査（research/out）に合わせる。
+   分かったこと: 写真は画面1枚あたり約1.9枚・面積約23%（試作は1.1枚・12%）／板1枚ごと・段ごとに専用の写真／
+   地は白・線は細く・影は薄い。色は写真が担う。
+   → 黒い太い線と黄色の面をやめ、白い板＋薄い影に。板の頭に写真を入れる ==== */
+:root { --v9-line: #ebe7dc; --v9-soft: 0 2px 4px rgba(40, 30, 10, 0.04), 0 14px 34px rgba(40, 30, 10, 0.09); --v9-bg: #faf8f2; --v9-r: 20px; }
+
+/* 見出し: 棒は外す。帯は薄く残す */
+.worry h2::after, .feat h2::after, .stage-h::after, .flow h2::after, .faq h2::after { content: none; }
+.feat h2 > span { background: linear-gradient(transparent 64%, var(--yellow) 64%, var(--yellow) 92%, transparent 92%); }
+.stage-lead, .flow-lead { font-weight: 400; color: var(--c-sub); }
+
+/* 写真の共通の形 */
+.f9-ph, .w9-ph img, .q9-ph img, .p9-band img { display: block; inline-size: 100%; block-size: auto; aspect-ratio: 3 / 2; object-fit: cover; }
+
+/* ---- お悩み: 左に写真、右に一覧 ---- */
+.worry { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 clamp(24px, 4vw, 56px); align-items: center; }
+.worry h2, .worry-ans { grid-column: 1 / -1; }
+.w9-ph { margin: 0; border-radius: var(--v9-r); overflow: hidden; box-shadow: var(--v9-soft); }
+.worry-list { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+.worry-list li { border: 1px solid var(--v9-line); box-shadow: var(--v9-soft); border-radius: 16px; }
+.worry-ans { box-shadow: var(--v9-soft); border-radius: var(--v9-r); }
+.worry-ans::before { border-block-start-color: var(--yellow); }
+
+/* ---- 特徴: 白い板の頭に写真。番号は小さく ---- */
+.feat { background: var(--v9-bg); }
+.feat-i { padding: 0 0 26px; overflow: hidden; border: 1px solid var(--v9-line); border-radius: var(--v9-r); box-shadow: var(--v9-soft); grid-template-columns: minmax(0, 1fr); }
+.feat-i > *:not(.f9-ph) { margin-inline: 22px; }
+.feat-i .f9-ph { order: -1; }
+.feat-i::before { position: static; margin: 16px 22px -4px; font-size: 1.125rem; color: var(--ink); -webkit-text-stroke: 0; letter-spacing: 0.04em; background: var(--yellow); justify-self: start; padding: 4px 10px; border-radius: 6px; }
+.feat-ic { display: none; }
+.feat-i h3 { border-block-end: 0; padding-block-end: 0; }
+.feat-i h3, .feat-i p { grid-column: 1; }
+.feat-i { row-gap: 8px; }
+
+/* ---- 業種の写真の帯 ---- */
+.p9-band { display: flex; gap: clamp(12px, 1.6vw, 22px); padding: clamp(40px, 5vw, 64px) 0 0; overflow: hidden; background: #fff; }
+.p9-band img { flex: 0 0 clamp(200px, 21vw, 320px); inline-size: auto; border-radius: var(--v9-r); }
+.p9-band img:nth-child(even) { margin-block-start: 28px; }
+.p9-band img:first-child { margin-inline-start: -60px; }
+
+/* ---- 見本: 白の面。札と板は細い線 ---- */
+.stage { background: #fff; }
+.pk { border: 1px solid var(--v9-line); box-shadow: var(--v9-soft); }
+.pk img { border-block-end: 0; }
+.pk:hover { transform: translateY(-2px); box-shadow: var(--v9-soft); }
+.pk[aria-pressed="true"] { transform: none; background: var(--ink); color: var(--yellow); border-color: var(--ink); box-shadow: 0 0 0 3px var(--yellow), var(--v9-soft); }
+.shows { border: 1px solid var(--v9-line); box-shadow: var(--v9-soft); border-radius: 24px; background: var(--v9-bg); }
+.tag-price { border-block-start: 1px solid var(--v9-line); }
+.tag-act .btn, .live-act .btn { box-shadow: none; }
+
+/* ---- 制作実績 ---- */
+.real { background: var(--v9-bg); }
+.pages::before { border: 0; box-shadow: none; border-radius: 28px; }
+.pg-ph { border: 0; box-shadow: 0 16px 30px rgba(40, 30, 10, 0.22); }
+.pg-name { border: 0; background: none; text-decoration: underline; text-underline-offset: 0.25em; }
+
+/* ---- 流れ: 白い板の頭に写真。番号は写真の左上に重ねる ---- */
+.flow-i { padding: 0 0 26px; overflow: hidden; border: 1px solid var(--v9-line); border-radius: var(--v9-r); box-shadow: var(--v9-soft); }
+.flow-i > *:not(.f9-ph):not(.flow-n) { margin-inline: 22px; }
+.flow-i .f9-ph { margin-block-end: 12px; }
+.flow-n { inset-block-start: 14px; inset-inline-start: 14px; inline-size: 48px; block-size: 48px; border: 0; box-shadow: 0 6px 14px rgba(40, 30, 10, 0.25); font-size: 1.5rem; }
+.flow-list { gap: 22px; }
+.flow-i:not(:last-child)::after { content: none; }
+.prep { background: var(--v9-bg); color: var(--ink); box-shadow: none; border: 1px solid var(--v9-line); }
+.prep h3 { color: var(--ink); }
+.prep .send-list small { color: var(--c-sub); }
+
+/* ---- よくある質問: 左に写真、右に一覧 ---- */
+.faq { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 0 clamp(24px, 4vw, 56px); align-items: start; background: var(--v9-bg); }
+.faq h2 { grid-column: 1 / -1; }
+.q9-ph { margin: 0; position: sticky; inset-block-start: calc(var(--hd-h) + 24px); border-radius: var(--v9-r); overflow: hidden; box-shadow: var(--v9-soft); }
+.q9-ph img { aspect-ratio: 4 / 5; object-position: 50% 30%; }
+.faq-list { max-inline-size: none; margin: 0; gap: 12px; }
+.faq-i { border: 1px solid var(--v9-line); box-shadow: none; border-radius: 16px; }
+.faq-i summary::before { border: 0; }
+
+/* ---- かんたん相談 ---- */
+.first-sec { background: #fff; }
+.first { border: 1px solid var(--v9-line); box-shadow: var(--v9-soft); border-radius: 24px; }
+
+/* ---- 締め: 店先の2人の写真 ---- */
+.ask { background: linear-gradient(90deg, rgba(23, 19, 15, 0.92) 0%, rgba(23, 19, 15, 0.8) 40%, rgba(23, 19, 15, 0.15) 78%), url("img/p-cta-1536.webp") 100% 30% / cover no-repeat #17130f; }
+@media (min-width: 900px) { .ask-qr { display: none; } }
+.ask-tel, .ask-qr { box-shadow: 0 16px 34px rgba(0, 0, 0, 0.35); }
+
+@media (max-width: 899px) {
+  .worry { grid-template-columns: minmax(0, 1fr); }
+  .w9-ph { margin-block-end: 20px; }
+  .faq { grid-template-columns: minmax(0, 1fr); }
+  .q9-ph { position: static; margin-block-end: 20px; }
+  .q9-ph img { aspect-ratio: 3 / 2; }
+  .ask { background: linear-gradient(180deg, rgba(23, 19, 15, 0.86), rgba(23, 19, 15, 0.95)), url("img/p-cta-800.webp") 70% 20% / cover no-repeat #17130f; }
+}
+@media (max-width: 760px) {
+  .worry-list li, .feat-i, .flow-i, .pk, .shows, .faq-i, .first { box-shadow: var(--v9-soft); }
+  .worry-ans, .prep { box-shadow: none; }
+  .feat-i { padding: 0 0 20px; }
+  .feat-i > *:not(.f9-ph) { margin-inline: 16px; }
+  .feat-i h3 { padding-inline-end: 0; min-block-size: 0; }
+  .feat-i::before { margin: 14px 16px -2px; font-size: 1rem; }
+  .flow-list { gap: 18px; }
+  .p9-band img { flex-basis: 56vw; }
+}
+@media (max-width: 360px) {
+  .feat-i::before { font-size: 0.9375rem; }
+  .feat-i h3 { padding-block-start: 0; }
+}
+@media (min-width: 900px) { .ask-copy { max-inline-size: 540px; } }
+@media (min-width: 761px) and (max-width: 1099px) {
+  .live { grid-template-columns: minmax(0, 1fr); }
+  .pages { margin-block-start: 30px; }
+}
+
+/* v11: 1画面目は縦の写真（2:3）。枠の中で頭が切れないよう上に寄せる。締めは店主が連絡している写真（右に人・左が暗い） */
+.p8-a > img:first-child, .p8-b > img:first-child, .p8-d > img:first-child { object-position: 50% 18%; }
+.show[data-panel="飲食店"] .own img, .show[data-panel="美容・サロン"] .own img, .show[data-panel="整体・治療院"] .own img { object-position: 50% 12%; }
+.ask { background: linear-gradient(90deg, rgba(23, 19, 15, 0.9) 0%, rgba(23, 19, 15, 0.6) 45%, rgba(23, 19, 15, 0) 80%), url("img/p-cta-1536.webp") 100% 40% / cover no-repeat #17130f; }
+@media (max-width: 899px) { .ask { background: linear-gradient(180deg, rgba(23, 19, 15, 0.82), rgba(23, 19, 15, 0.94)), url("img/p-cta-800.webp") 85% 30% / cover no-repeat #17130f; } }
+@media (max-width: 899px) { .p8-d > img:first-child { object-position: 50% 26%; } .p8-b > img:first-child { object-position: 50% 24%; } }
+@media (max-width: 760px) { .top7 .t6-dev.p8 { flex: 0 0 auto; block-size: 320px; min-block-size: 0; } .p8-d > img:first-child, .p8-b > img:first-child { object-position: 50% 16%; } }
+
+/* ==== 2026-12-01 v10: 料金の段も白い作りにそろえる（ほかの段が白い板＋薄い影になり、ここだけ黒い面で重かった） ==== */
+.fee6 { --f2-line: var(--v9-line); background: #fff; color: var(--ink); }
+.fee6 a:focus-visible { outline-color: var(--ink); }
+.fee6 .f2-head h2 { color: var(--ink); }
+.fee6 .f2-mark { color: var(--ink); background: linear-gradient(transparent 62%, var(--yellow) 62%, var(--yellow) 94%, transparent 94%); }
+.fee6 .f2-lead { color: var(--c-sub); font-weight: 400; }
+.fee6 .f2-pc { border: 1px solid var(--v9-line); box-shadow: var(--v9-soft); }
+.fee6 .f2-sp { border: 4px solid #111; box-shadow: 0 16px 30px rgba(40, 30, 10, 0.3); }
+.fee6 .f2-show figcaption { color: var(--ink); font-weight: 400; }
+.fee6 .f2-show figcaption b { color: var(--ink); background: linear-gradient(transparent 62%, var(--yellow) 62%); }
+.fee6 .f2-plan { border: 1px solid var(--v9-line); box-shadow: var(--v9-soft); border-radius: var(--v9-r); }
+.fee6 .f2-name { border-block-end: 0; }
+.fee6 .f2-spec > div + div { border-block-start: 1px solid var(--v9-line); }
+.fee6 .f2-incl { background: var(--v9-bg); border: 1px solid var(--v9-line); }
+.fee6 .f2-incl h3 { color: var(--ink); }
+.fee6 .f2-incl li { font-weight: 400; }
+.fee6 .fee-note, .fee6 .fee-terms { color: var(--c-sub); }
+.fee6 .fee-terms a { color: var(--ink); }
+@media (max-width: 760px) {
+  .fee6 .f2-pc { border-width: 1px; box-shadow: var(--v9-soft); }
+  .fee6 .f2-sp { border-width: 3px; box-shadow: 0 10px 20px rgba(40, 30, 10, 0.3); }
+  .fee6 .f2-plan { border-width: 1px; box-shadow: var(--v9-soft); }
+}
+
+/* ==== 2026-12-01 v12: 写真の審査（別の審査役・6/10）の指摘を直す ==== */
+/* 頭が板の上端で切れないよう、写真は上寄りに見せる */
+.f9-ph { object-position: 50% 22%; }
+
+/* 流れの番号: 写真の上に置くのをやめ、写真の下の縁に重ねる（髪に重なっていた） */
+.flow-n { position: relative; inset: auto; margin: -36px 0 2px 18px; }
+.flow-i .f9-ph { margin-block-end: 0; }
+
+/* 見本の板の丸い写真: 見本の画面を隠さないよう、左下の黄の台の上へ */
+.dev .own { inset-inline: -2% auto; inset-block: auto 0; inline-size: 26%; }
+
+/* よくある質問: 人物写真は外した。まん中に1列 */
+.faq { display: block; }
+.faq-list { max-inline-size: 900px; margin-inline: auto; }
+
+/* 制作実績: 本物のサイトを映したスマホを持つ手 */
+.live { grid-template-areas: "id pages" "hand pages"; align-items: start; }
+.live-id { grid-area: id; }
+.pages { grid-area: pages; align-self: center; }
+.r9-hand { grid-area: hand; margin: 20px 0 0; border-radius: var(--v9-r); overflow: hidden; box-shadow: var(--v9-soft); }
+.r9-hand img { display: block; inline-size: 100%; block-size: auto; aspect-ratio: 3 / 2; object-fit: cover; }
+@media (max-width: 1099px) {
+  .live { grid-template-areas: "id" "hand" "pages"; }
+  .r9-hand { max-inline-size: 520px; }
+}
+
+/* 締め: スマホでは写真が暗く沈んで顔が見えないので、上に写真・下に文字の2段にする */
+@media (max-width: 899px) {
+  .ask { background: #17130f; }
+  .ask::before { content: ""; display: block; block-size: 210px; background: url("img/p-cta-800.webp") 82% 28% / cover no-repeat; }
+}
+
+/* 再審査（7.5/10）の指摘 */
+.dev .own { inset-inline: -3% auto; inset-block: auto -7%; inline-size: 21%; }
+@media (max-width: 899px) {
+  .ask::before { block-size: 230px; background-size: 640px auto; background-position: 86% 34%; }
+}
+/* 3回目の審査（8/10）: 見本の丸い写真は外す（同じ人は1画面目にいる。画面にかかって読みにくかった） */
+.dev .own { display: none; }
+
+/* ==== 2026-12-01 v13: 「AI 感が強い・デザイン性がない」の診断（別の目・工務店の見本と見比べ）を受けた作り直し
+   - 生成した人物は締めの1枚だけ。1画面目は実物の見本の画面を主役にする
+   - 板は「墨の2px の線＋ずらしたベタの影」。ぼけた影と大きい角丸をやめる
+   - 段ごとに地色を替える: 黄 → 白 → 墨 → 白 → 生成り → 白 → 黄の帯 → 生成り → 白 → 黄 → 写真
+   - 特徴は大きな言葉、流れは番号を線でつなぐ（同じカードの繰り返しをやめる） ==== */
+:root { --v13-r: 10px; --v13-line: 2px solid var(--ink); --v13-sh: 6px 6px 0 var(--ink); --v13-shy: 6px 6px 0 var(--yellow); }
+
+/* ---- 1画面目: 黄の面。実物の見本の画面を重ねる ---- */
+.top13 { background: var(--yellow); }
+.top13 .t6-bg { display: none; }
+.top13 h1 .top-sub { background: var(--ink); color: #fff; box-shadow: none; }
+.top13 .top-main { background: #fff; border: 3px solid var(--ink); box-shadow: 8px 8px 0 var(--ink); }
+.top13 .t6-obi { border-block: 2px solid var(--ink); }
+.top13 .t6-stamp { background: var(--ink); color: #fff; box-shadow: inset 0 0 0 4px #fff; }
+.top13 .t6-stamp b { color: var(--yellow); }
+.top13 .top-live { border: 2px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); }
+.top13 .t6-dev.h13 { display: block; inset-block: 44px 44px; inset-inline-start: calc(var(--pad) + var(--t6-copy) + 60px); inset-inline-end: max(20px, calc(var(--pad) - 30px)); inline-size: auto; transform: none; }
+.h13-s { position: absolute; overflow: hidden; border: 3px solid var(--ink); border-radius: var(--v13-r); background: #fff; box-shadow: 10px 10px 0 var(--ink); }
+.h13-s img { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; object-position: top; }
+.h13-a { inset-inline-start: 0; inset-block-start: 16%; inline-size: 86%; aspect-ratio: 1440 / 780; z-index: 2; }
+.h13-b { inset-inline-end: 0; inset-block-start: 0; inline-size: 56%; aspect-ratio: 1440 / 780; z-index: 1; }
+.h13-c { inset-inline-start: -7%; inset-block-end: 2%; inline-size: 23%; aspect-ratio: 360 / 658; border-radius: 22px; z-index: 3; }
+.h13-d { inset-inline-end: 3%; inset-block-end: 0; inline-size: 25%; aspect-ratio: 360 / 658; border-radius: 22px; z-index: 3; }
+@media (prefers-reduced-motion: no-preference) {
+  .h13-s { animation: t6-up 800ms cubic-bezier(0.2, 0.7, 0.2, 1) 160ms both; }
+  .h13-a { animation-delay: 280ms; } .h13-c { animation-delay: 420ms; } .h13-d { animation-delay: 520ms; }
+}
+@media (min-width: 900px) and (max-width: 1199px) {
+  .top13 .t6-dev.h13 { inset-block: 70px 70px; inset-inline-start: calc(var(--pad) + var(--t6-copy) + 40px); inset-inline-end: 16px; }
+  .h13-s { box-shadow: 6px 6px 0 var(--ink); }
+}
+@media (max-width: 899px) {
+  .top13 .t6-dev.h13 { position: relative; inset: auto; block-size: 340px; max-inline-size: 560px; margin-block-end: 26px; }
+  .h13-s { border-width: 2px; box-shadow: 6px 6px 0 var(--ink); }
+  .h13-c, .h13-d { border-radius: 14px; }
+  .h13-c { inset-inline-start: 0; }
+}
+@media (max-width: 760px) {
+  .top13 .t6-dev.h13 { flex: 0 0 auto; block-size: 270px; min-block-size: 0; margin-block-end: 22px; }
+  .top13 .t6-stamp { background: var(--ink); color: var(--yellow); box-shadow: none; }
+  .top13 .top-main { box-shadow: 5px 5px 0 var(--ink); }
+}
+
+/* ---- 板の共通の作り ---- */
+.worry-list li, .feat-i, .flow-i, .pk, .shows, .faq-i, .first, .fee6 .f2-plan, .fee6 .f2-incl, .prep { border: var(--v13-line); border-radius: var(--v13-r); box-shadow: var(--v13-sh); }
+.btn { border-radius: var(--v13-r); }
+
+/* ---- 見出し: 上に墨の小さな札。帯は外す ---- */
+.worry h2, .feat h2, .stage-h, .flow h2, .faq h2 { font-size: clamp(1.875rem, 1.2rem + 3vw, 3.25rem); }
+.worry h2 > span, .feat h2 > span, .stage-h > span, .flow h2 > span, .faq h2 > span, .live-id h2 { background: none; padding: 0; margin: 0; }
+.worry h2::before, .feat h2::before, .stage-h::before, .flow h2::before, .faq h2::before { display: block; inline-size: fit-content; margin: 0 auto 16px; padding: 7px 14px; background: var(--ink); color: var(--yellow); font: 800 0.875rem/1 var(--font-head); letter-spacing: 0.08em; }
+.worry h2::before { content: "お悩み"; }
+.feat h2::before { content: "特徴"; background: var(--yellow); color: var(--ink); }
+.stage-h::before { content: "見本"; }
+.flow h2::before { content: "流れ"; }
+.faq h2::before { content: "質問"; margin-inline: 0; }
+
+/* ---- お悩み: 白。板は黄の影。答えは墨の大きな板 ---- */
+.worry { display: block; }
+@media (min-width: 761px) { .worry-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 24px; } }
+.worry-list li { box-shadow: var(--v13-shy); }
+.worry-ans { border-radius: var(--v13-r); box-shadow: 10px 10px 0 var(--yellow); }
+.worry-ans::before { border-block-start-color: var(--ink); }
+
+/* ---- 特徴: 墨の面。大きな言葉が主役 ---- */
+.feat { background: var(--ink); }
+.feat h2 { color: #fff; }
+.feat-i { padding: 26px 0 28px; box-shadow: var(--v13-shy); border-color: #fff; row-gap: 10px; }
+.feat-i::after { order: -2; margin-inline: 22px; font: 800 clamp(2.5rem, 1.6rem + 2.6vw, 4rem)/1 var(--font-head); font-feature-settings: "palt"; letter-spacing: -0.02em; white-space: nowrap; background: linear-gradient(transparent 62%, var(--yellow) 62%, var(--yellow) 94%, transparent 94%); justify-self: start; }
+.feat-i:nth-child(1)::after { content: "高品質"; }
+.feat-i:nth-child(2)::after { content: "0円"; }
+.feat-i:nth-child(3)::after { content: "込み"; }
+.feat-i:nth-child(4)::after { content: "即日"; }
+.feat-i::before { order: -3; margin: 0 22px; background: var(--ink); color: var(--yellow); border-radius: 0; }
+
+/* ---- 見本: 白。見本の画面の角に値段の札 ---- */
+.stage { background: #fff; }
+.pk { box-shadow: 4px 4px 0 var(--ink); }
+.pk:hover { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--ink); }
+.pk[aria-pressed="true"] { background: var(--yellow); color: var(--ink); transform: translate(4px, 4px); box-shadow: none; }
+.shows { background: #fff; box-shadow: 8px 8px 0 var(--ink); }
+.dev::after { position: absolute; z-index: 4; inset-inline-start: -10px; inset-block-start: -14px; padding: 10px 16px; background: var(--ink); color: var(--yellow); font: 800 1.0625rem/1.2 var(--font-head); font-feature-settings: "palt"; box-shadow: 4px 4px 0 var(--yellow); transform: rotate(-3deg); content: "月額9,900円（税込）"; }
+.show[data-panel="工務店・リフォーム"] .dev::after { content: "月額24,800円（税込）"; } /* 値段は build.py の PANELS と同じ */
+.tag-price { border-block-start: 2px solid var(--ink); }
+.tag-act .btn, .live-act .btn { box-shadow: 0 5px 0 var(--ink); }
+
+/* ---- 制作実績: 生成り。左に文、右に本物の5画面 ---- */
+.live { grid-template-areas: none; align-items: center; }
+.live-id, .pages { grid-area: auto; }
+.live-id h2 { font-size: clamp(1.875rem, 1.2rem + 3vw, 3.25rem); }
+.live-id h2::before { content: "実績"; display: block; inline-size: fit-content; margin: 0 0 14px; padding: 7px 14px; background: var(--ink); color: var(--yellow); font: 800 0.875rem/1 var(--font-head); letter-spacing: 0.08em; }
+.pages::before { border: var(--v13-line); box-shadow: var(--v13-sh); border-radius: var(--v13-r); }
+.pg-ph { border: 2px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); }
+
+/* ---- 料金: 白。ライトの板を主役に ---- */
+.fee6 .f2-plan { box-shadow: var(--v13-sh); }
+.fee6 .f2-plan:first-child { box-shadow: 8px 8px 0 var(--yellow); }
+.fee6 .f2-plan:first-child .f2-name { background: var(--ink); color: var(--yellow); }
+.fee6 .f2-name { border-block-end: 2px solid var(--ink); }
+.fee6 .f2-incl { background: #fff; box-shadow: none; }
+.fee6 .f2-pc { border: 2px solid var(--ink); box-shadow: 8px 8px 0 var(--yellow); }
+.fee6 .f2-sp { border: 3px solid var(--ink); box-shadow: 5px 5px 0 var(--yellow); }
+
+/* ---- 相談の帯: 画面の幅いっぱいの黄 ---- */
+.band { background: var(--yellow); padding-block: clamp(28px, 4vw, 44px); }
+.band-in { background: none; border: 0; box-shadow: none; padding-inline: 0; }
+
+/* ---- 流れ: 生成り。番号を線でつなぐ ---- */
+.flow { background: var(--v9-bg); }
+.flow-list { position: relative; gap: 24px; }
+.flow-i { padding: 26px 22px 26px; background: #fff; box-shadow: var(--v13-sh); overflow: visible; }
+.flow-i > *:not(.f9-ph):not(.flow-n) { margin-inline: 0; }
+.flow-n { position: static; margin: 0 0 10px; inline-size: 60px; block-size: 60px; border: var(--v13-line); box-shadow: none; font-size: 1.75rem; }
+@media (min-width: 1100px) {
+  .flow-i:not(:last-child)::after { content: ""; position: absolute; inset-block-start: 55px; inset-inline-start: 82px; inset-inline-end: -26px; block-size: 2px; background: var(--ink); border: 0; margin: 0; }
+}
+.prep { background: #fff; box-shadow: none; }
+
+/* ---- よくある質問: 白。左に見出し、右に一覧 ---- */
+.faq { background: #fff; }
+.faq h2 { text-align: start; }
+@media (min-width: 900px) { .faq { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 0 56px; align-items: start; } .faq h2 { grid-column: auto; position: sticky; inset-block-start: calc(var(--hd-h) + 24px); } .faq-list { max-inline-size: none; margin: 0; } }
+.faq-i { box-shadow: 4px 4px 0 var(--ink); }
+
+/* ---- かんたん相談: 黄の面 ---- */
+.first-sec { background: var(--yellow); }
+.first { box-shadow: 10px 10px 0 var(--ink); }
+.ask-tel { border-radius: var(--v13-r); box-shadow: 6px 6px 0 var(--yellow); }
+
+@media (max-width: 760px) {
+  :root { --v13-sh: 4px 4px 0 var(--ink); --v13-shy: 4px 4px 0 var(--yellow); }
+  .worry-list li, .feat-i, .flow-i, .pk, .shows, .faq-i, .first, .fee6 .f2-plan { box-shadow: var(--v13-sh); }
+  .worry-list li, .feat-i { box-shadow: var(--v13-shy); }
+  .feat-i { padding: 20px 0 22px; grid-template-columns: minmax(0, 1fr); }
+  .feat-i::after, .feat-i::before { margin-inline: 16px; }
+  .shows { box-shadow: 5px 5px 0 var(--ink); }
+  .dev::after { font-size: 0.875rem; padding: 8px 12px; inset-inline-start: -6px; inset-block-start: -10px; }
+  .first { box-shadow: 6px 6px 0 var(--ink); }
+  .flow-list { gap: 18px; }
+  .worry h2::before, .feat h2::before, .stage-h::before, .flow h2::before { margin-block-end: 12px; }
+}
+
+/* 1画面目（パソコン）: 見本の画面を大きく。右は画面の外へはみ出させ、スマホ2台は大きな画面の下の縁に重ねる */
+@media (min-width: 1200px) {
+  .top13 { overflow: hidden; }
+  .top13 .t6-dev.h13 { inset-block: 40px 30px; inset-inline-start: calc(var(--pad) + var(--t6-copy) + 70px); inset-inline-end: -70px; }
+  .h13-a { inset-block-start: 13%; inline-size: 90%; }
+  .h13-b { inline-size: 58%; inset-inline-end: 0; }
+  .h13-c { inset-inline-start: -6%; inset-block: 44% auto; inline-size: 25%; }
+  .h13-d { inset-inline-end: 16%; inset-block: 50% auto; inline-size: 22%; }
+}
+@media (min-width: 900px) { .faq { grid-template-columns: minmax(0, 360px) minmax(0, 1fr); } .faq h2 { font-size: clamp(1.875rem, 1.2rem + 1.6vw, 2.5rem); white-space: nowrap; } }
+@media (min-width: 900px) and (max-width: 1199px) {
+  .top13 { overflow: hidden; }
+  .top13 .t6-dev.h13 { inset-block: 90px 40px; inset-inline-end: -40px; }
+  .h13-a { inset-block-start: 12%; inline-size: 92%; }
+  .h13-c { inset-inline-start: -5%; inset-block: 34% auto; inline-size: 25%; }
+  .h13-d { inset-inline-end: 14%; inset-block: 38% auto; inline-size: 22%; }
+}
+
+/* ==== v14: 顔の写らない写真を4枚だけ（本人「写真何枚か使っていいよ」）。線と影はほかの板と同じ ==== */
+.w14 { position: relative; aspect-ratio: 10 / 8; max-inline-size: 520px; margin: 0 auto 30px; }
+.w14 img, .prep14 { display: block; object-fit: cover; border: var(--v13-line); border-radius: var(--v13-r); }
+.w14 img { position: absolute; }
+.w14-a { inset: 0 auto auto 0; inline-size: 82%; aspect-ratio: 3 / 2; box-shadow: 8px 8px 0 var(--yellow); }
+.w14-b { inset: auto auto 0 6%; inline-size: 44%; aspect-ratio: 4 / 3; box-shadow: var(--v13-sh); }
+.w14-c { inset: auto 0 6% auto; inline-size: 44%; aspect-ratio: 4 / 3; box-shadow: var(--v13-sh); }
+@media (min-width: 900px) {
+  .worry { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 0 clamp(32px, 5vw, 72px); align-items: center; }
+  .worry h2, .worry-ans { grid-column: 1 / -1; }
+  .w14 { margin: 0; inline-size: 100%; }
+  .worry-list { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+}
+.prep { display: grid; gap: 18px 32px; align-items: center; }
+.prep14 { inline-size: 100%; block-size: auto; aspect-ratio: 3 / 2; box-shadow: var(--v13-shy); }
+@media (min-width: 900px) {
+  .prep { grid-template-columns: minmax(0, 300px) minmax(0, 1fr); }
+  .prep14 { grid-row: 1 / span 2; }
+  .prep .send-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* ==== 2026-12-01 v15: 私と Codex の評価（プロパゲートとの見比べ。試作 6.2 / 相手 7.9）を受けた作り直し
+   - 黒い枠と硬い影は通常の部品から外す。細い線（1px #deded8）・角丸12px・影は主な展示だけ薄く
+   - 黄色の面は1画面目と相談の帯だけ。ほかは白と薄い地（#f6f6f1）
+   - 書体は Noto Sans JP の1つ。本文400・小見出し700・段見出し700・極太は値段と1画面目だけ
+   - 見本と実績は飾りを減らして画面を大きく。流れと質問は箱をやめる。スマホの料金は1列 ==== */
+:root {
+  --ink: #20211f; --c-sub: #62655f; --muted: #62655f; --yellow: #ffd600; --cream: #fff6ce;
+  --font-body: "Noto Sans JP", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+  --font-head: "Noto Sans JP", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+  --v15-line: 1px solid #deded8; --v15-r: 12px; --v15-sh: 0 8px 24px rgba(0, 0, 0, 0.08); --v15-bg: #f6f6f1;
+  --v13-line: 1px solid #deded8; --v13-r: 12px; --v13-sh: none; --v13-shy: none; --v9-bg: #f6f6f1;
+  --v6-y: clamp(64px, 7vw, 96px);
+}
+@media (max-width: 760px) { :root { --v13-sh: none; --v13-shy: none; } }
+body { color: var(--ink); }
+
+/* ---- ボタン: 主操作（LINE）だけ色。ほかは白地に細い線。硬い影なし ---- */
+.btn { border-radius: 8px; box-shadow: none; font-weight: 700; }
+.btn--line { background: #00883e; }
+.btn--out { border: 1px solid #c9c9c2; background: #fff; }
+.tag-act .btn, .live-act .btn { box-shadow: none; }
+
+/* ---- 見出しの型: 丸い札 → 見出し（700） ---- */
+.worry h2, .feat h2, .stage-h, .flow h2, .faq h2, .live-id h2, .fee6 .f2-head h2 { font-weight: 700; font-size: clamp(1.75rem, 1.2rem + 1.7vw, 2.5rem); line-height: 1.4; letter-spacing: 0.01em; }
+.worry h2::before, .feat h2::before, .stage-h::before, .flow h2::before, .faq h2::before, .live-id h2::before { padding: 7px 16px; border-radius: 999px; background: var(--yellow); color: var(--ink); font: 700 0.8125rem/1 var(--font-head); letter-spacing: 0.06em; }
+.stage-lead, .flow-lead { color: var(--c-sub); }
+
+/* ---- 1画面目: 黄の面は残す。見本の画面は本物らしい枠で、主役の1枚を大きく ---- */
+.top13 h1 { font-weight: 900; }
+.top13 h1 .top-sub { font-weight: 700; }
+.top13 .top-main { border-radius: 4px; box-shadow: 8px 8px 0 var(--ink); }
+.top13 .top-live { border: 1px solid var(--ink); border-radius: 8px; box-shadow: none; }
+.top13 .top-price .n { font-weight: 900; }
+.h13-s { border: 8px solid #17181a; border-radius: 14px; box-shadow: 0 30px 60px rgba(60, 45, 0, 0.3); background: #17181a; }
+.h13-c, .h13-d { border-width: 6px; border-radius: 26px; }
+@media (min-width: 900px) {
+  .top13 .t6-dev.h13 { inset-block: 48px 40px; inset-inline-start: calc(var(--pad) + var(--t6-copy) + 48px); inset-inline-end: -60px; }
+  .h13-a { inset-inline-start: 0; inset-block-start: 14%; inline-size: 88%; }
+  .h13-b { inset-inline-end: 0; inset-block-start: 0; inline-size: 42%; }
+  .h13-c { inset-inline: auto 31%; inset-block: 50% auto; inline-size: 19%; }
+  .h13-d { inset-inline: auto 9%; inset-block: 56% auto; inline-size: 19%; }
+}
+@media (max-width: 899px) {
+  .h13-s { border-width: 5px; border-radius: 10px; box-shadow: 0 16px 30px rgba(60, 45, 0, 0.3); }
+  .h13-c, .h13-d { border-width: 4px; border-radius: 16px; }
+}
+@media (max-width: 760px) {
+  .top13 .t6-dev.h13 { block-size: 250px; margin-block-end: 24px; }
+  .top13 .top-main { box-shadow: 5px 5px 0 var(--ink); }
+  .top13 .top-in { flex: none; padding-block-end: 32px; }
+  .top13 { min-block-size: 0; }
+}
+
+/* ---- お悩み: 白。写真は上に大きく1枚、下に2枚 ---- */
+.worry-list li { box-shadow: none; padding: 18px 20px; }
+.worry-list p { font-weight: 500; }
+.worry-ans { border-radius: 16px; box-shadow: none; }
+.w14 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; aspect-ratio: auto; }
+.w14 img { position: static; inline-size: 100%; block-size: auto; border: 0; border-radius: 8px; box-shadow: none; filter: saturate(0.92); }
+.w14-a { grid-column: 1 / -1; aspect-ratio: 16 / 9; }
+.w14-b, .w14-c { aspect-ratio: 4 / 3; }
+
+/* ---- 特徴: 薄い地。白い板に大きな言葉 ---- */
+.feat { background: var(--v15-bg); }
+.feat h2 { color: var(--ink); }
+.feat-i { border: var(--v15-line); box-shadow: none; padding: 28px 0 30px; }
+.feat-i::before { background: none; color: var(--c-sub); padding: 0; font: 700 0.875rem/1 var(--font-head); letter-spacing: 0.08em; }
+.feat-i::after { font-weight: 900; font-size: clamp(2.25rem, 1.6rem + 2vw, 3.25rem); background: linear-gradient(transparent 68%, var(--yellow) 68%, var(--yellow) 94%, transparent 94%); }
+.feat-i h3 { font-weight: 700; font-size: clamp(1.0625rem, 1rem + 0.4vw, 1.375rem); line-height: 1.5; }
+.feat-i p { color: var(--c-sub); line-height: 1.85; }
+
+/* ---- 見本: 白。頭に見本8画面の列。画面を主役に、飾りは引く ---- */
+.s15 { margin: 0 calc(-1 * var(--pad)) clamp(28px, 4vw, 44px); padding: 44px 0 48px; background: var(--ink); overflow: hidden; }
+.s15-t { display: flex; gap: 22px; inline-size: max-content; }
+.s15-p { flex: 0 0 168px; border: 6px solid #0e0e0e; outline: 1px solid #4a4a4a; border-radius: 26px; overflow: hidden; background: #000; }
+.s15-p img { display: block; inline-size: 100%; block-size: auto; aspect-ratio: 360 / 658; object-fit: cover; object-position: top; }
+@media (prefers-reduced-motion: no-preference) { .s15-t { animation: s15-run 60s linear infinite; } }
+@keyframes s15-run { to { transform: translateX(calc(-50% - 11px)); } }
+.pk { box-shadow: none; overflow: hidden; }
+.pk img { border-block-end: var(--v15-line); }
+.pk:hover { transform: none; box-shadow: var(--v15-sh); }
+.pk[aria-pressed="true"] { background: var(--cream); color: var(--ink); border: 2px solid var(--ink); transform: none; box-shadow: none; }
+.pk-name { font-weight: 700; }
+.shows { box-shadow: var(--v15-sh); border-radius: 16px; padding: clamp(24px, 3.4vw, 48px); }
+@media (min-width: 900px) { .show { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); } }
+.dev::before { background: var(--v15-bg); border-radius: 16px; }
+.dev::after { inset-inline-start: 0; inset-block-start: -6px; transform: none; padding: 7px 14px; border-radius: 999px; background: var(--ink); color: #fff; box-shadow: none; font: 700 0.875rem/1.2 var(--font-head); }
+.tag-id h3 { font-weight: 700; }
+.tag-price { border-block-start: var(--v15-line); }
+.tag-plan { border-radius: 999px; font-weight: 700; }
+.tag-yen { font-weight: 900; }
+
+/* ---- 制作実績: 薄い地。黄の台は外し、画面を大きく ---- */
+.real { background: var(--v15-bg); }
+.live-on { border-radius: 999px; background: var(--ink); color: #fff; font-weight: 700; }
+.live-id h3 { font-weight: 900; }
+.pages { padding: 0; gap: clamp(10px, 1.4vw, 20px); }
+.pages::before { content: none; }
+.pages li:nth-child(even) { transform: translateY(-22px); }
+.pg-ph { border: 5px solid #17181a; border-radius: 22px; box-shadow: 0 18px 34px rgba(0, 0, 0, 0.18); }
+.pg-name { font-weight: 700; }
+@media (max-width: 760px) { .pages li:nth-child(even) { transform: none; } }
+
+/* ---- 料金: 白。板は細い線、ライトだけ墨の頭。スマホは1列 ---- */
+.fee6 .f2-plan { box-shadow: none; }
+.fee6 .f2-plan:first-child { box-shadow: var(--v15-sh); border: 2px solid var(--ink); }
+.fee6 .f2-name { border-block-end: 0; font-weight: 700; }
+.fee6 .f2-price b { font-weight: 900; }
+.fee6 .f2-pc { border: 8px solid #17181a; border-radius: 12px; box-shadow: var(--v15-sh); }
+.fee6 .f2-pc::before { content: none; }
+.fee6 .f2-sp { border: 5px solid #17181a; box-shadow: var(--v15-sh); }
+.fee6 .f2-incl { background: var(--v15-bg); border: 0; }
+.fee6 .f2-incl li { font-weight: 500; }
+@media (max-width: 767px) {
+  .fee6 .f2-plans { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .fee6 .f2-plan { display: block; grid-row: auto; }
+  .fee6 .f2-price b { font-size: 2.5rem; }
+  .fee6 .f2-name { font-size: 1.125rem; padding: 12px; }
+  .fee6 .f2-pc { border-width: 5px; }
+}
+
+/* ---- 相談の帯: 黄（ここと1画面目だけ） ---- */
+.band-t { font-weight: 700; }
+
+/* ---- 流れ: 白。箱をやめ、番号を線でつなぐ ---- */
+.flow { background: #fff; }
+.flow-i { border: 0; box-shadow: none; background: none; padding: 0; border-radius: 0; }
+.flow-n { inline-size: 48px; block-size: 48px; border: 0; font: 700 1.25rem/1 var(--font-head); margin-block-end: 18px; }
+.flow-i h3 { font-weight: 700; font-size: 1.25rem; }
+.flow-i p { color: var(--c-sub); }
+@media (min-width: 1100px) {
+  .flow-list { gap: 40px; }
+  .flow-i:not(:last-child)::after { inset-block-start: 23px; inset-inline-start: 60px; inset-inline-end: -28px; block-size: 1px; background: #c9c9c2; }
+}
+@media (max-width: 1099px) {
+  .flow-list { grid-template-columns: minmax(0, 1fr); gap: 24px; max-inline-size: 560px; margin-inline: auto; }
+  .flow-i { display: grid; grid-template-columns: 36px minmax(0, 1fr); column-gap: 16px; align-items: start; }
+  .flow-n { grid-row: 1 / span 2; inline-size: 36px; block-size: 36px; font-size: 1rem; margin: 2px 0 0; }
+  .flow-i h3, .flow-i p { grid-column: 2; }
+}
+.prep { border: 0; background: var(--v15-bg); border-radius: 16px; }
+.prep14 { border: 0; border-radius: 8px; box-shadow: none; }
+.prep h3 { font-weight: 700; }
+.send-t { font-weight: 700; }
+
+/* ---- よくある質問: 薄い地。箱をやめて下の線で区切る ---- */
+.faq { background: var(--v15-bg); }
+.faq-list { gap: 0; border-block-start: 1px solid #cfcfc8; }
+.faq-i { border: 0; border-block-end: 1px solid #cfcfc8; border-radius: 0; background: none; box-shadow: none; }
+.faq-i summary { border-radius: 0; padding-inline: 4px; font-weight: 700; }
+.faq-i summary::before { border: 0; }
+.faq-a { padding-inline: 4px; }
+
+/* ---- かんたん相談: 薄い地に白い板。選ぶ所は白、選んだら薄い黄＋墨の線 ---- */
+.first-sec { background: #fff; }
+.first { border: var(--v15-line); border-radius: 16px; box-shadow: var(--v15-sh); }
+.first-h { font-weight: 700; }
+.first-in { grid-template-columns: minmax(0, 56fr) minmax(0, 44fr); gap: 32px; align-items: start; }
+.opt, .q-change, .q-copy { border: 1px solid #c9c9c2; border-radius: 8px; box-shadow: none; font-weight: 500; min-block-size: 48px; }
+.opt[aria-pressed="true"] { background: var(--cream); border: 2px solid var(--ink); transform: none; }
+.q-label, .q-now { font-weight: 700; }
+.q-box { background: #fff; border: var(--v15-line); border-radius: 16px; padding: 0; box-shadow: none; overflow: hidden; }
+.q-bar { border-radius: 0; }
+.q-talk { border-radius: 0; }
+@media (max-width: 760px) {
+  .first-in { grid-template-columns: minmax(0, 1fr); }
+  .q-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .first { box-shadow: var(--v15-sh); }
+}
+
+/* ---- 締め: 写真は活かす。板の硬い影は外す ---- */
+.ask h2 { font-weight: 900; }
+.ask-tel { border-radius: 12px; box-shadow: none; }
+.ask-tel-n { font-weight: 900; }
+@media (max-width: 899px) {
+  .ask::before { block-size: 260px; background-image: linear-gradient(180deg, rgba(23, 19, 15, 0) 70%, #17130f 100%), url("img/p-cta-800.webp"); background-size: auto, 640px auto; background-position: 0 0, 86% 34%; }
+}
+
+/* 書体を替えたぶんの行の高さ（数字の行と隣の行が重ならないように） */
+.top-price .n, .top6 .top-price .n { line-height: 1.05; }
+.tag-yen { line-height: 1.15; }
+.tag-price dd { gap: 12px 14px; }
+.f2-price { line-height: 1.2; }
+.f2-price small { margin-block-end: 2px; }
+.t6-stamp small { line-height: 1.5; }
+.t6-stamp b { line-height: 1.25; }
+/* スマホの1画面目: 画面の高さいっぱいに伸ばさない（値段の下に黄色の空きができていた） */
+@media (max-width: 760px) { .top.top13 { min-block-size: 0; } .top13 .top-in { min-block-size: 0; } }
+.fee6 .f2-price { row-gap: 10px; line-height: 1.3; }
+.fee6 .f2-price small { margin-block-end: 0; }
+.fee6 .f2-price b { line-height: 1.15; }
+.tag-price dd { gap: 16px 14px; }
+.tag-yen, .tag-yen .yen { line-height: 1.25; }
+.tag-yen .yen { background-size: 100% 100%; }
+@media (min-width: 900px) and (max-width: 1199px) {
+  .top13 .t6-dev.h13 { inset-block: 90px 40px; inset-inline-start: calc(var(--pad) + var(--t6-copy) + 28px); inset-inline-end: -24px; }
+  .h13-a { inline-size: 94%; inset-block-start: 12%; }
+  .h13-c { inset-inline: auto 34%; inset-block: 40% auto; inline-size: 21%; }
+  .h13-d { inset-inline: auto 9%; inset-block: 44% auto; inline-size: 21%; }
+}
+
+/* ==== 2026-12-01 v16: Codex の再採点（試作 7.3 / プロパゲート 7.9）を受けた2周目
+   残る差: 1画面目の仕上げ／画面の見せ方の主従／スマホの密度／写真の色のそろえ方／かんたん相談の重さ
+   1画面目は Codex 案（薄い地に普通の文字）ではなく、墨の地に実物の画面を大きく置く形にした
+   （本人の好みの記録: 地味にして失敗した前例がある。相手の1画面目も強い） ==== */
+
+/* ---- 1画面目: 墨の地。黄色は「0円」と値段と丸い札だけ。枠・硬い影・帯の重ね掛けはやめる ---- */
+.top13 { background: radial-gradient(ellipse 55% 70% at 78% 46%, #3a3620 0%, #1a1b1c 62%); color: #fff; }
+.top13 h1 .top-sub { background: none; color: #e9e9e4; padding: 0; font-size: clamp(1.125rem, 0.9rem + 0.8vw, 1.5rem); font-weight: 700; box-shadow: none; }
+.top13 .top-main { margin: 0; padding: 0; background: none; border: 0; border-radius: 0; box-shadow: none; color: #fff; font-size: clamp(2.75rem, 1.6rem + 4.6vw, 5.25rem); line-height: 1.15; letter-spacing: 0.01em; }
+.top13 .top-main .mk { color: var(--yellow); background: none; }
+.top13 h1 { gap: 14px; }
+.top13 .t6-obi { border-block: 1px solid rgba(255, 255, 255, 0.28); margin-block-start: 28px; }
+.top13 .top-price, .top13 .top-price span, .top13 .top-lead { color: #fff; }
+.top13 .top-price .n, .top6.top13 .top-price .n { color: var(--yellow); font-size: clamp(3.25rem, 1.8rem + 4.4vw, 5rem); }
+.top13 .t6-stamp { background: var(--yellow); color: var(--ink); box-shadow: none; }
+.top13 .t6-stamp b { color: var(--ink); }
+.top13 .top-live { background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.4); color: #fff; }
+.top13 .top-live strong, .top13 .top-live { color: #fff; }
+.top13 .top-live i { background: var(--yellow); color: var(--ink); }
+.h13-s { border-color: #0b0b0c; box-shadow: 0 40px 80px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.14); }
+@media (max-width: 899px) {
+  .top13 .t6-dev.h13 { order: 2; margin-block: 28px 0; }
+  .h13-s { box-shadow: 0 20px 40px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.14); }
+}
+@media (max-width: 760px) {
+  .top13 .top-main { box-shadow: none; font-size: min(3rem, 12.4vw); }
+  .top13 .t6-stamp { background: var(--yellow); color: var(--ink); }
+  .top13 .top-in { padding-block: 28px 36px; }
+  .top13 .t6-dev.h13 { block-size: 240px; }
+}
+
+/* ---- 見本: スマホの列は角丸の帯に収める。詳しい板は画面を大きく、端末の縁は細く ---- */
+.s15 { margin-inline: 0; border-radius: 16px; padding: 36px 0 40px; }
+.s15-p { border-width: 4px; border-radius: 22px; }
+.pk[aria-pressed="true"] { box-shadow: inset 0 -4px 0 var(--ink); }
+@media (min-width: 900px) { .show { grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: clamp(24px, 3vw, 44px); } }
+.laptop-scr { padding: 1.2% 1.2% 1.6%; border-radius: 12px 12px 0 0; }
+.dev .phone { border-width: 4px; }
+@media (max-width: 760px) { .shows { padding: 16px 12px 22px; } .dev { margin-inline: -4px; } }
+
+/* ---- 制作実績: トップの画面を主役に（ほかの約1.4倍）。段違いはやめる ---- */
+@media (min-width: 761px) {
+  .pages { grid-template-columns: 1.4fr 1fr 1fr 1fr 1fr; align-items: end; }
+  .pages li:nth-child(even) { transform: none; }
+}
+.pg-ph { border-width: 4px; }
+@media (max-width: 760px) { .pages { grid-auto-columns: 264px; gap: 16px; } .pg { inline-size: 264px; } }
+
+/* ---- 特徴（スマホ）: 白い箱をやめて横の線で区切る ---- */
+@media (max-width: 760px) {
+  .feat-list { gap: 0; border-block-start: 1px solid #ddded7; }
+  .feat-i { background: none; border: 0; border-block-end: 1px solid #ddded7; border-radius: 0; padding: 24px 0; }
+  .feat-i::after, .feat-i::before { margin-inline: 0; }
+  .feat-i > *:not(.f9-ph) { margin-inline: 0; }
+  .feat-i::after { font-size: 1.75rem; }
+  .feat-i h3 { font-size: 1.0625rem; }
+  .feat-i p { font-size: 0.9375rem; }
+}
+
+/* ---- 料金（スマホ）: 項目は「名前｜中身」の左右に ---- */
+.fee6 .f2-desc { background: var(--cream); }
+@media (max-width: 767px) {
+  .fee6 .f2-plans { gap: 20px; }
+  .fee6 .f2-spec > div { display: flex; justify-content: space-between; align-items: center; gap: 16px; min-block-size: 48px; padding: 8px 20px; text-align: start; }
+  .fee6 .f2-spec dt, .fee6 .f2-spec dd { margin: 0; }
+  .fee6 .f2-price b { font-size: 2.5rem; }
+}
+
+/* ---- ご用意いただくもの・お悩みの写真: 角丸と間をそろえる ---- */
+.w14 img, .prep14 { border-radius: 8px; filter: none; }
+
+/* ---- かんたん相談: 頭の帯は白に。色は吹き出しとボタンだけ ---- */
+.first { box-shadow: none; }
+.first-bar { background: #fff; color: var(--ink); border-block-end: var(--v15-line); }
+.first-h { color: var(--ink); font-size: clamp(1.625rem, 1.3rem + 1vw, 1.875rem); }
+.first-bar p { color: var(--c-sub); font-weight: 400; font-size: 0.875rem; }
+.first-in { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.q-talk { background: #f4f5f1; }
+.opt[aria-pressed="true"] { border-color: #8a741a; }
+@media (max-width: 760px) { .first-in { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---- 締め: 写真は独立した四角に。左に文、右に写真 ---- */
+.ask { background: #222320; }
+@media (min-width: 900px) {
+  .ask-in { grid-template-columns: minmax(0, 58fr) minmax(0, 42fr); gap: 48px; align-items: center; }
+  .ask-in::after { content: ""; display: block; aspect-ratio: 4 / 3; border-radius: 12px; background: url("img/p-cta-1536.webp") 78% 30% / cover no-repeat; }
+  .ask-copy { max-inline-size: none; }
+}
+@media (max-width: 899px) {
+  .ask::before { block-size: 210px; background-image: url("img/p-cta-800.webp"); background-size: cover; background-position: 80% 30%; margin: 32px var(--gutter) 0; border-radius: 12px; }
+  .ask-in { padding-block-start: 32px; }
+}
+.ft { background: #222320; }
+@media (max-width: 767px) {
+  .fee6 .f2-spec > div { flex-direction: row; }
+  .fee6 .f2-spec dt { flex: none; font-size: 0.875rem; }
+  .fee6 .f2-spec dd { font-size: 1rem; text-align: end; }
+  .fee6 .f2-spec > .f2-sample { justify-content: flex-start; gap: 12px; }
+}
+
+/* ==== 2026-12-01 v17: Codex の2回目の採点（試作 7.8 / プロパゲート 7.9）を受けた3周目
+   残る差: 見本の段で画像を見せすぎ／写真の光がそろっていない／特徴の文字の強弱／かんたん相談の箱の重さ／中ほどの黄色の帯 ==== */
+
+/* ---- 1画面目: 主役の画面を明るい見本（整体）に替えて読みやすく。後ろの画面は控えめに ---- */
+.h13-b img { filter: brightness(0.82); }
+@media (max-width: 899px) { .h13-c { inset-inline-start: 2%; } }
+
+/* ---- 特徴: 大きな言葉は控えめに（28px・下線なし）。言葉と見出しの間をそろえる ---- */
+.feat-i { row-gap: 8px; }
+.feat-i::after { font-size: 1.75rem; font-weight: 700; background: none; color: var(--ink); line-height: 1.3; }
+.feat-i::before { color: #8a741a; }
+.feat-i h3 { font-size: 1.0625rem; font-weight: 700; color: var(--c-sub); }
+.feat-i p { margin-block-start: 6px; }
+@media (max-width: 760px) {
+  .feat-i { padding: 20px 0; row-gap: 6px; }
+  .feat-i::after { font-size: 1.5rem; }
+}
+
+/* ---- 見本: 3つの画像の役割を分ける。上の帯＝種類の一覧（低く）／業種の札＝操作（浅く）／詳しい板＝見せ場 ---- */
+.s15 { padding: 24px 0 26px; margin-block-end: clamp(20px, 3vw, 32px); }
+.s15-p { flex-basis: 118px; border-width: 3px; border-radius: 16px; }
+.s15-t { gap: 16px; }
+@keyframes s15-run { to { transform: translateX(calc(-50% - 8px)); } }
+.pk img { aspect-ratio: 480 / 150; object-fit: cover; object-position: top; }
+.pk-name { min-block-size: 44px; font-size: 0.9375rem; }
+@media (max-width: 760px) {
+  .s15-p { flex-basis: 96px; border-radius: 13px; }
+  .pk img { aspect-ratio: 480 / 170; }
+}
+
+/* ---- 料金の下の相談の帯: 全面の黄色をやめ、薄い地に黄の線 ---- */
+.band { background: var(--v15-bg); border-block-start: 4px solid var(--yellow); }
+
+/* ---- かんたん相談: 外の枠と頭の線を外す。会話の文だけ薄い地で囲む ---- */
+.first { border: 0; border-radius: 0; box-shadow: none; overflow: visible; }
+.first-bar { border-block-end: 0; padding: 0 0 20px; text-align: center; justify-items: center; }
+.first-h { font-size: clamp(1.75rem, 1.2rem + 1.7vw, 2.5rem); font-weight: 700; }
+.first-in { padding: 0; max-inline-size: 960px; margin-inline: auto; gap: 40px; }
+.first-q { gap: 24px; padding: 0; }
+.q-box { border: 0; border-radius: 12px; background: var(--v15-bg); }
+.q-bar { background: none; border-block-end: 0; padding: 16px 18px 0; font-size: 0.9375rem; }
+.q-talk { background: none; min-block-size: 200px; }
+
+/* ---- 締め（スマホ）: 写真の四辺がはっきり見えるように ---- */
+@media (max-width: 899px) { .ask::before { block-size: 220px; } }
+@media (min-width: 900px) { .ask-in::after { background-position: 62% 30%; } }
+@media (max-width: 899px) { .ask::before { background-position: 62% 30%; } }
+/* 自分の目での直し: パソコンの特徴の言葉は主役に戻す（弱くしすぎて4枚が同じ文字の塊になった）。黄色は言葉の頭の短い棒だけ */
+@media (min-width: 761px) {
+  .feat-i::after { font-size: clamp(2rem, 1.5rem + 1.4vw, 2.75rem); font-weight: 900; padding-block-end: 10px; border-block-end: 4px solid var(--yellow); }
+  .feat-i h3 { color: var(--ink); margin-block-start: 6px; }
+}
+/* タブレットの幅: 1画面目の画面を詰めて、下の空きをなくす */
+@media (min-width: 761px) and (max-width: 899px) {
+  .top13 .t6-dev.h13 { block-size: 320px; margin-block: 24px 0; }
+  .top13 .top-in { padding-block-end: 40px; }
+}
+
+/* ==== 2026-12-01 v18: Codex の3回目の採点（試作 8.1 / プロパゲート 7.9）を受けた4周目。8.5 に向けた仕上げ ==== */
+
+/* 1) スマホの1画面目: 主役のパソコン画面＋スマホ1台に絞る */
+@media (max-width: 760px) {
+  .top13 .t6-dev.h13 { block-size: auto; aspect-ratio: 350 / 205; margin-block-start: 26px; }
+  .h13-b, .h13-c { display: none; }
+  .h13-a { inset: 0 auto auto 0; inline-size: 89%; }
+  .h13-d { inset: auto 0 0 auto; inline-size: 23%; }
+}
+
+/* 2) 見本: 上の帯は薄い地に。影は詳しい板だけに残す。詳しい板の画面をもう一段大きく */
+.s15 { background: var(--v15-bg); }
+.s15-p { border-color: #17181a; outline: 0; }
+.shows { box-shadow: 0 16px 40px rgba(0, 0, 0, 0.1); }
+.pk[aria-pressed="true"] { border-width: 1px; border-color: var(--ink); }
+@media (min-width: 900px) { .show { grid-template-columns: minmax(0, 1.95fr) minmax(0, 1fr); } }
+@media (max-width: 760px) {
+  .s15 { padding: 14px 0; }
+  .s15-p { flex-basis: 68px; border-width: 2px; border-radius: 10px; }
+  .s15-t { gap: 10px; }
+}
+
+/* 3) スマホの余白: 関係のあるものどうしは近づける */
+@media (max-width: 767px) {
+  .feat-i { padding: 18px 0; }
+  .fee6 .f2-incl { margin-block-start: 32px; }
+  .fee6 .f2-plans { margin-block-end: 0; }
+}
+
+/* 4) 特徴: 大きな言葉が見出し。その下は補足として標準の太さに（二重の見出しをやめる） */
+.feat-i h3 { font-weight: 500; font-size: 0.9375rem; color: var(--c-sub); margin-block-start: 2px; }
+.feat-i p { margin-block-start: 10px; }
+@media (min-width: 761px) { .feat-i h3 { color: var(--c-sub); margin-block-start: 8px; } }
+
+/* 5) かんたん相談: 選ぶ所は2列にそろえる。会話の地は中身の高さに合わせる */
+.q-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.opt { inline-size: 100%; }
+.first-q { gap: 30px; }
+.q-talk { min-block-size: 0; padding-block-end: 72px; }
+
+/* 6) 端末の枠と影をそろえる: 補助の端末は影を弱く */
+.pg-ph { box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12); }
+.pages li:first-child .pg-ph { box-shadow: 0 18px 34px rgba(0, 0, 0, 0.2); }
+.dev .phone { box-shadow: 0 10px 22px rgba(0, 0, 0, 0.2); }
+.fee6 .f2-sp { box-shadow: 0 10px 22px rgba(0, 0, 0, 0.16); }
+
+/* ==== 5周目（Codex 4回目: 試作 8.3 / プロパゲート 7.9）: 残り4点の仕上げ ==== */
+/* 1) スマホの制作実績: 端末を小さく（画面の幅の約60%）して、次の画面が見えるように */
+@media (max-width: 760px) {
+  .pages { grid-auto-columns: 60vw; gap: 14px; }
+  .pg { inline-size: 60vw; }
+  .real { padding-block-end: 52px; }
+}
+/* 2) スマホの余白: 行の高さを作っていた余分な行をなくす。関係のあるものは近づける */
+@media (max-width: 767px) {
+  .fee6 .f2-plans { grid-template-rows: none; grid-auto-rows: auto; row-gap: 20px; }
+  .fee6 .f2-show figcaption { margin-block-start: 22px; }
+  .feat-i { padding: 20px 0; row-gap: 0; }
+  .feat-i h3 { margin-block-start: 6px; }
+  .feat-i p { margin-block-start: 12px; }
+}
+/* 4) 補助のスマホの影を弱く（主役の端末より控える） */
+.dev .phone, .fee6 .f2-sp { box-shadow: 0 5px 12px rgba(0, 0, 0, 0.12); }
+.h13-d, .h13-c { box-shadow: 0 14px 28px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.22); }
+/* お悩みの行: 最後の1文字だけが次の行に落ちないように */
+.worry-list p { text-wrap: balance; }
+
+/* ==== 仕上げ（Codex 5回目: 試作 8.4 / プロパゲート 7.9）: 残り3点 ==== */
+/* 1) スマホの制作実績: 端末を画面の幅の約半分に。1台目の全体と2台目の大半が見える */
+@media (max-width: 760px) { .pages { grid-auto-columns: 50vw; gap: 14px; } .pg { inline-size: 50vw; } }
+/* 2) パソコンの1画面目: 右上の暗い画面を外し、主役の画面とスマホ2台だけにする */
+.h13-b { display: none; }
+/* 3) 値段の数字は、どこでも同じ書体・太さに */
+.top-price .n, .tag-yen .yen, .f2-price b, .f2-price, .worry-ans-s { font-family: var(--font-head); font-feature-settings: normal; font-variant-numeric: normal; }
+.f2-price b, .tag-yen .yen { font-weight: 900; letter-spacing: -0.01em; }
