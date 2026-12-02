@@ -1266,7 +1266,6 @@ small { font-size: inherit; }
 .opt, .q-change, .q-copy { border-radius: 10px; }
 
 /* ---- 締め: 1画面目と同じ写真を敷く。電話とQRの板は黄の影 ---- */
-.ask { background: linear-gradient(rgba(23, 19, 15, 0.86), rgba(23, 19, 15, 0.93)), url("img/t6-room-900.webp") center / cover no-repeat var(--v6-night); }
 .ask h2 { font-size: clamp(2.125rem, 1.2rem + 3.6vw, 4rem); line-height: 1.25; }
 .ask-tel { border-radius: var(--v6-r); box-shadow: 7px 7px 0 var(--yellow); }
 .ask-qr { border-radius: var(--v6-r); box-shadow: 7px 7px 0 var(--yellow); }
@@ -1371,7 +1370,6 @@ small { font-size: inherit; }
 .show[data-panel="工務店・リフォーム"] .own img { object-position: 50% 20%; }
 
 /* 締め: カフェの店主の写真を右に置く */
-.ask { background: linear-gradient(90deg, #17130f 0%, rgba(23, 19, 15, 0.94) 42%, rgba(23, 19, 15, 0.2) 78%), url("img/p-hero-1536.webp") 100% 22% / cover no-repeat #17130f; }
 
 @media (prefers-reduced-motion: no-preference) {
   .p8-c { animation: t6-up 800ms cubic-bezier(0.2, 0.7, 0.2, 1) 200ms both; }
@@ -1390,7 +1388,6 @@ small { font-size: inherit; }
   .p8-m { border-width: 3px; border-radius: 10px; inset-inline-end: -8px; inset-block-end: -8px; }
   .p8-a .p8-m { inset-inline-end: -8px; inset-block-end: 14px; }
   .p8-b .p8-m { inset-inline: -8px auto; }
-  .ask { background: linear-gradient(180deg, rgba(23, 19, 15, 0.9), rgba(23, 19, 15, 0.96)), url("img/p-hero-900.webp") 80% 20% / cover no-repeat #17130f; }
 }
 @media (max-width: 760px) {
   .top7 .t6-dev.p8 { flex: 1 1 auto; block-size: auto; min-block-size: 300px; margin-block-end: 22px; }
