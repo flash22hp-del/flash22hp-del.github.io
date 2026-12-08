@@ -2340,3 +2340,249 @@ body { color: var(--ink); }
 }
 /* 「制作費」は 0 の左に置く（上に置くと文字の箱が重なる） */
 .f19-b { grid-auto-flow: column; align-items: center; gap: 12px; }
+
+/* ==== 2026-12-02 v20: 本人「文字見えやすくして」
+   測った結果: 説明の文が薄い灰（#62655f・地との比 5.9）で細く（400）、注記が 12〜14px
+   直し: 薄い灰を濃くする（比 10 以上）／説明の文は 16px・太さ 500／注記と表の項目は 15px 以上
+   !important は、重ね書きの奥にある小さい文字の指定を確実に上書きするため（大きさ・色・太さだけ） ==== */
+:root { --c-sub: #33362f; --muted: #33362f; }
+body { color: var(--ink); }
+
+/* ---- 説明の文: 16px・太さ 500・行の高さ 1.85 ---- */
+.feat19 .feat-i p, .flow19 .flow-i p, .faq-a p, .live-id p:not(.live-on), .worry-list p { font-size: 1rem !important; font-weight: 500 !important; line-height: 1.85; color: var(--c-sub); }
+.worry-list p { color: var(--ink); font-weight: 700 !important; }
+.stage-lead, .flow-lead, .fee6 .f2-lead, .first-bar p { font-size: 1.0625rem !important; font-weight: 500 !important; color: var(--c-sub) !important; }
+@media (max-width: 760px) { .stage-lead, .flow-lead, .fee6 .f2-lead, .first-bar p { font-size: 1rem !important; } }
+
+/* ---- 注記・表の項目・補足: 15px 以上 ---- */
+.fee-note, .fee-terms, .q-rest, .go-note, .send-list small, .ask-tel-h, .fee6 .f2-spec > div:not(.f2-sample) dt, .f2-price small, .f2-desc, .f2-paren, .pg-name, .tag-plan, .ft, .ft a, .ft-c, .band-co, .q-change, .q-copy, .fee6 .f2-note, .fee6 .f2-note a, .fee6 .f2-note span {
+  font-size: 0.9375rem !important;
+}
+.fee-note, .fee-terms, .q-rest, .go-note, .send-list small, .ask-tel-h, .fee6 .f2-spec > div:not(.f2-sample) dt, .f2-price small { color: var(--c-sub) !important; font-weight: 500 !important; }
+.ask-tel-h { color: #33362f !important; }
+.band-co b, .go-qrbox, .top-live i, .f19-k { font-size: 0.8125rem !important; }
+.hd-what { font-size: 0.9375rem !important; color: var(--c-sub) !important; font-weight: 500; }
+.top13 .top-live { font-size: 0.9375rem !important; }
+.top13 .top-price .t, .tag-yen .t { font-size: 0.9375rem !important; }
+.top13 .t6-stamp small { font-size: 0.875rem !important; }
+.f19-row { font-size: 0.9375rem; }
+.ft-c { color: #d6d6d0 !important; }
+
+/* ---- 1画面目の上の行: 少し大きく ---- */
+.top13 h1 .top-sub { font-size: clamp(1.25rem, 1rem + 0.9vw, 1.625rem); color: #fff; }
+
+/* ---- 選ぶボタン・質問の文: 太さを上げる ---- */
+.opt { font-weight: 700 !important; font-size: 0.9375rem; color: var(--ink); }
+.q-msg { font-weight: 500; }
+.send-t { font-size: 1rem; }
+
+/* ---- LINE の緑: 白い文字との比を上げる（4.6 → 5.9） ---- */
+.btn--line { background: #007a37; }
+@media (max-width: 480px) { .ask-tel-h { font-size: 0.875rem !important; } }
+
+/* ==== v22: 1画面目「黄色一面の広告型」（3周目・伏せた審査の指摘を反映）
+   地の黄・墨の文字・実物の画面の3つだけ。飾りの図形なし。画面はまっすぐ置き、厚い影で浮かせる
+   中の class は全部 t22- で新しく付けた（古い top-* の重ね書きを受けない）
+   パソコンの枠の中身は月額9,900円（ライト）の見本＝整体。スマホの絵は別の業種のライトの見本（ネイル・居酒屋）
+   角の丸みは2種類（8px＝パソコンの枠・ボタン・板／24px＝スマホの枠）と、まん丸（札）だけ
+   影は大きい面ほど厚く。墨の面は上の縁に薄い光 ==== */
+.top.top22 {
+  --t22-range: 720px; /* この量を送る間に、パソコンの画面の中身が最後まで流れる（main.js も同じ値を読む） */
+  --t22-r: 8px; --t22-r2: 24px;
+  --t22-sh-l: 0 64px 80px -30px rgba(74, 56, 0, 0.62), 0 24px 32px -12px rgba(74, 56, 0, 0.36);
+  --t22-sh-m: 0 30px 40px -16px rgba(74, 56, 0, 0.6), 0 10px 16px -6px rgba(74, 56, 0, 0.32);
+  --t22-sh-s: 0 10px 16px -6px rgba(74, 56, 0, 0.5);
+  --t22-light: inset 0 1px 0 rgba(255, 255, 255, 0.26);
+  position: relative; z-index: 2; overflow: visible; overflow-x: clip; min-block-size: 0; background: var(--yellow); color: var(--ink);
+}
+.top.top22::after { content: none; } /* 下の端はまっすぐ */
+.top.top22 a:focus-visible { outline-color: var(--ink); }
+.t22-in { --bl: max(var(--gutter), calc((100vw - 1200px) / 2)); --sd: 90px; position: relative; z-index: 2; display: grid; grid-template-columns: minmax(0, 1fr); padding: 18px var(--pad) 36px; }
+.t22-h, .t22-obi, .t22-dev, .t22-stamp, .t22-cta { grid-column: 1; }
+.t22-h { grid-row: 1; } .t22-obi, .t22-stamp { grid-row: 2; } .t22-dev { grid-row: 3; } .t22-cta { grid-row: 4; }
+
+/* ---- 見出し: 文字を絵として組む。0 がいちばん大きい。上の行は1行で幅いっぱいに ---- */
+.top.top22 .t22-h { --k: clamp(2.75rem, 15.4vw, 6.5rem); --z: clamp(6.75rem, 34vw, 19rem); margin: 0; font-size: 1rem; line-height: 1; letter-spacing: 0; word-break: keep-all; }
+.t22-sub { display: block; font: 800 clamp(1.1875rem, 6.1vw, 2.5rem)/1.3 var(--font-head); font-feature-settings: "palt"; letter-spacing: 0; white-space: nowrap; }
+.t22-main { display: flex; align-items: baseline; margin-block-start: calc(var(--z) * 0.303 - 2vw); font-family: var(--font-head); font-weight: 900; font-feature-settings: "palt"; white-space: nowrap; }
+.t22-k, .t22-e { font-size: var(--k); line-height: 1; letter-spacing: -0.045em; }
+.t22-k { margin-inline-start: -0.02em; } /* 漢字の左の空きを引いて、上の行・帯の「月額」・ボタンと左の端を1本にそろえる */
+.t22-z { position: relative; inset-block-start: 0.021em; font-size: var(--z); line-height: 0.8; letter-spacing: -0.03em; margin-inline: 0.005em 0.02em; } /* 0 の下を「円。」の下の線にそろえる */
+
+/* ---- 値段: 墨の帯。左は画面の端まで ---- */
+.t22-obi { position: relative; z-index: 3; align-self: center; display: flex; align-items: center; margin-block-start: 16px; margin-inline: calc(-1 * var(--bl)); padding: 14px var(--bl) 16px; background: var(--ink); color: #fff; }
+.t22-price { display: flex; align-items: baseline; gap: 4px; margin: 0; font-family: var(--font-head); font-weight: 800; line-height: 1; white-space: nowrap; }
+.t22-price .m { font-size: clamp(1.0625rem, 0.9rem + 0.7vw, 1.625rem); }
+.t22-price .n { font-size: clamp(2.5rem, 12vw, 5.75rem); font-weight: 900; letter-spacing: -0.035em; color: var(--yellow); }
+.t22-price .y { font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.5rem); color: var(--yellow); }
+.t22-price .t { font-size: clamp(0.9375rem, 0.85rem + 0.4vw, 1.25rem); }
+
+/* ---- 丸い札: 墨の丸に黄色の字。帯の右の端に収める（狭い幅では帯のすぐ下）。傾けない。全幅で同じ作り ---- */
+.t22-stamp { position: relative; z-index: 4; justify-self: end; align-self: center; display: grid; place-content: center; justify-items: center; gap: 2px; inline-size: var(--sd); block-size: var(--sd); margin: 16px -12px 0 0; border-radius: 50%; background: var(--ink); color: var(--yellow); font-family: var(--font-head); font-feature-settings: "palt"; text-align: center; }
+.t22-stamp small { display: block; font-weight: 800; font-size: 0.71875rem; line-height: 1.3; white-space: nowrap; }
+.t22-stamp small span { display: block; }
+.t22-stamp b { display: block; font-weight: 900; font-size: 1.25rem; line-height: 1.25; }
+
+/* ---- 実物の画面: まっすぐ・大きく・厚い影。パソコンの中身は送った量に合わせて流れる ---- */
+.t22-dev { position: relative; z-index: 2; --pw: clamp(74px, 23vw, 150px); --ph: calc(var(--pw) * 1.828 + 10px); --ov: calc(var(--ph) - 40px); margin-block-start: 26px; margin-inline-end: calc(-1 * var(--bl) - 22px); padding-block-end: calc(var(--ph) - var(--ov)); }
+.t22-s { background: #17181a; }
+.t22-pc { padding: 6px; border-radius: var(--t22-r); box-shadow: var(--t22-light), var(--t22-sh-l); }
+.t22-scr { position: relative; overflow: hidden; container-type: size; aspect-ratio: 1000 / 560; border-radius: 3px; background: #fff; }
+.t22-roll { position: absolute; inset-block-start: 0; inset-inline-start: 0; display: block; inline-size: 100%; block-size: auto; max-inline-size: none; }
+.t22-sp { position: absolute; inline-size: var(--pw); padding: 5px; border-radius: var(--t22-r2); box-shadow: var(--t22-light), var(--t22-sh-m); }
+.t22-sp img { display: block; inline-size: 100%; block-size: auto; border-radius: 19px; }
+.t22-sp1 { display: none; }
+.t22-sp2 { inset: auto 36px 0 auto; }
+
+/* ---- 相談の入口: LINE のボタンはページのほかの所と同じ緑（料金の下の黄色い帯と同じ見せ方） ---- */
+.t22-cta { position: relative; z-index: 3; margin-block-start: 18px; }
+.t22-lead { margin: 0 0 8px; font-weight: 700; font-size: 1rem; line-height: 1.5; color: var(--ink); }
+.t22-act { display: flex; flex-wrap: wrap; align-items: stretch; gap: 12px; }
+.top22 .btn--line.t22-go { flex: 1 1 100%; padding-inline: 24px 28px; transition: transform 100ms ease-out; }
+.t22-live { flex: 1 1 100%; display: flex; align-items: center; justify-content: space-between; gap: 14px; min-block-size: 68px; padding: 8px 16px; border: 2px solid var(--ink); border-radius: var(--t22-r); background: #fff; color: var(--ink); font-weight: 700; font-size: 0.9375rem; line-height: 1.4; text-decoration: none; transition: transform 100ms ease-out; }
+.t22-live-t { display: flex; flex-direction: column; gap: 3px; }
+.t22-live strong { display: block; white-space: nowrap; font: 800 1.0625rem/1.3 var(--font-head); }
+.t22-live i { display: inline-block; margin-inline-end: 8px; padding: 4px 10px; border-radius: 999px; background: var(--ink); color: var(--yellow); font-style: normal; font-size: 0.8125rem; line-height: 1; vertical-align: 2px; }
+/* 押せると分かる印（›）。飾りなので読み上げない */
+.t22-arw { flex: none; inline-size: 10px; block-size: 10px; margin-inline-end: 4px; border-block-start: 3px solid var(--ink); border-inline-end: 3px solid var(--ink); transform: rotate(45deg); transition: translate 120ms ease-out; }
+.t22-live:hover { background: var(--cream); }
+.t22-live:hover .t22-arw { translate: 3px 0; }
+/* 押した瞬間に少し縮む */
+.top22 .btn--line.t22-go:active, .top22 .t22-live:active { transform: scale(0.97); }
+
+@media (max-width: 699px) {
+  .top.top22 { --t22-range: 1120px; } /* スマホはゆっくり流す（200px 送っても1画面目の絵がまだ残る） */
+}
+@media (max-width: 359px) {
+  .t22-in { --sd: 78px; padding-block-start: 14px; }
+  .t22-obi { margin-block-start: 14px; }
+  .t22-stamp { align-self: end; margin: 0 0 calc(-1 * (var(--sd) - 14px)) 0; }
+  .t22-stamp small { font-size: 0.6875rem; } .t22-stamp b { font-size: 1.125rem; }
+  .t22-price .n { font-size: 14.6vw; }
+  .t22-dev { margin-block-start: calc(var(--sd) - 14px + 8px); padding-block-end: 0; }
+  .t22-sp2 { display: none; } /* 低い画面で下の固定の帯に切られるので出さない */
+  .t22-scr { aspect-ratio: 1000 / 540; }
+  .t22-cta { margin-block-start: 16px; }
+}
+
+/* ---- 縦のタブレットから上: 左に文字、右に画面。ボタン2つは横並び。スマホの絵は右下 ---- */
+@media (min-width: 700px) {
+  .t22-in { --sd: 88px; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto auto auto; column-gap: clamp(28px, 3.4vw, 48px); align-items: start; padding: clamp(30px, 4.4vw, 64px) var(--pad) clamp(36px, 4vw, 56px); }
+  .t22-cta { grid-row: 3; }
+  .top.top22 .t22-h { position: relative; --k: min(6.2vw, 6.5rem); --z: min(18.6vw, 19.5rem); }
+  /* 上の行は「制作費」の上の空きに2行で入れる（1行にすると 0 の上がぶつかる） */
+  .t22-sub { position: absolute; inset: auto auto calc(var(--k) * 1.2) 0; max-inline-size: 8.3em; white-space: normal; font-size: clamp(0.9375rem, 1.95vw, 1.75rem); line-height: 1.32; letter-spacing: 0.01em; }
+  .t22-main { margin-block-start: 0.5vw; }
+  .t22-obi { margin-block-start: clamp(28px, 3.1vw, 44px); margin-inline-end: calc(var(--sd) * 0.5 - 14px); padding-block: clamp(14px, 1.4vw, 20px); padding-inline-end: calc(var(--sd) * 0.5 + 6px); }
+  .t22-stamp { align-self: center; margin: clamp(28px, 3.1vw, 44px) -14px 0 0; }
+  .t22-price { gap: 8px; }
+  .t22-price .n { font-size: min(5.6vw, 5.25rem); }
+  .t22-price .t { font-size: clamp(0.9375rem, 1.75vw, 1.25rem); }
+  .t22-stamp small { font-size: 0.75rem; } .t22-stamp b { font-size: 1.3125rem; }
+  .t22-cta { margin-block-start: clamp(22px, 2.6vw, 30px); inline-size: max-content; }
+  .t22-act { flex-wrap: nowrap; }
+  .top22 .btn--line.t22-go, .t22-live { flex: none; }
+  .top22 .btn--line.t22-go { padding-inline: 20px 24px; }
+  .t22-dev { grid-column: 2; grid-row: 1 / span 3; --pw: 19vw; --ov: 8px; --lap: 14px; margin-block-start: 0; margin-inline-end: calc(-1 * var(--bl) - 30px); padding-block-end: 0; margin-block-end: calc(-1 * var(--ph)); }
+  .t22-pc { padding: 8px; }
+  .t22-scr { aspect-ratio: 1000 / 540; border-radius: 2px; }
+  .t22-sp { padding: 6px; inset-block: calc(100% - var(--ov)) auto; }
+  .t22-dev { --ph: calc(var(--pw) * 1.828 + 12px); }
+  .t22-sp img { border-radius: 18px; }
+  .t22-sp2 { inset: calc(100% - var(--ov)) 44px auto auto; }
+}
+@media (min-width: 700px) and (max-width: 799px) {
+  .t22-dev { --pw: 14vw; }
+  .t22-act { gap: 8px; }
+}
+@media (min-width: 700px) and (max-width: 899px) {
+  .t22-price { gap: 4px; }
+  .t22-price .m { font-size: 1.0625rem; } .t22-price .n { font-size: 4.9vw; } .t22-price .y { font-size: 1.625rem; }
+  .t22-in { --sd: 84px; }
+}
+/* スマホの絵は 900px から2台。すき間なく寄せる（間からパソコンの中の字がのぞかない） */
+@media (min-width: 900px) {
+  .t22-dev { --pw: 13.4vw; }
+  .t22-sp1 { display: block; inset-inline: auto calc(54px + var(--pw) - var(--lap)); z-index: 1; }
+  .t22-sp2 { inset-inline: auto 54px; z-index: 2; }
+}
+/* ---- 広いパソコン: 丸い札は帯の右の端に収める ---- */
+@media (min-width: 1100px) {
+  .t22-in { --sd: clamp(104px, 9.2vw, 132px); }
+  .t22-price .n { font-size: min(5.3vw, 5rem); }
+  .t22-obi { margin-inline-end: calc(var(--sd) * 0.5); padding-inline-end: calc(var(--sd) * 0.5 + 8px); }
+  .t22-stamp { margin-inline-end: 0; }
+  .t22-stamp small { font-size: 0.875rem; } .t22-stamp small span { display: inline; } .t22-stamp b { font-size: clamp(1.625rem, 2.2vw, 2rem); }
+}
+@media (min-width: 1200px) {
+  .t22-dev { --pw: clamp(150px, 11.6vw, 172px); margin-block-start: 6px; }
+  .t22-sp1 { inset-inline-end: calc(max(54px, var(--bl) - 24px) + var(--pw) - var(--lap)); }
+  .t22-sp2 { inset-inline-end: max(54px, calc(var(--bl) - 24px)); }
+}
+
+/* ---- 読み込み時の動き: 文字 → 値段 → 画面 の1つの流れ（はね返りなし） ---- */
+@keyframes t22-rise { from { opacity: 0; translate: 0 20px; } to { opacity: 1; translate: 0 0; } }
+@keyframes t22-pop { from { opacity: 0; scale: 0.9; } to { opacity: 1; scale: 1; } }
+@media (prefers-reduced-motion: no-preference) {
+  .t22-h, .t22-obi, .t22-cta, .t22-dev { animation: t22-rise 620ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .t22-obi { animation-delay: 160ms; }
+  .t22-stamp { animation: t22-pop 420ms cubic-bezier(0.2, 0.7, 0.2, 1) 300ms both; }
+  .t22-cta { animation-delay: 260ms; }
+  .t22-dev { animation-delay: 380ms; }
+}
+
+/* ---- 送る動き: 送った量に合わせて、パソコンの画面の中の見本が上へ流れる（transform だけ）
+   CSS の scroll-driven animation が第一。無いブラウザでは main.js が同じ動きを出す（html に t22-js が付く）。
+   動きを止める設定では止まったまま（見本の一番上を見せる） ---- */
+@keyframes t22-roll { to { transform: translate3d(0, calc(100cqb - 100%), 0); } }
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    html:not(.t22-js) .top22 .t22-roll {
+      animation: t22-roll linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0px var(--t22-range);
+    }
+  }
+  .t22-js .top22 .t22-roll { will-change: transform; }
+}
+
+/* ---- 下の固定の LINE の帯: 1画面目の「LINEで相談する」が見えている間は隠す（main.js が is-off を付ける。JS が動かないときは出たまま） ---- */
+.fixbar.is-off { visibility: hidden; transform: translateY(100%); }
+@media (prefers-reduced-motion: no-preference) { .fixbar { transition: transform 160ms ease-out, visibility 160ms; } }
+
+/* ==== 4周目（再審査の残り6件）==== */
+/* スマホの絵を右へ寄せて、パソコンの中の札の切れ端がのぞかないようにする */
+@media (max-width: 699px) { .t22-sp2 { inset-inline-end: 22px; } }
+/* 1100px 未満: 丸い札をやめ、値段の帯のすぐ下に1行の横長の札（3行に割れて字が小さかった） */
+@media (max-width: 1099px) {
+  .t22-stamp { grid-row: 3; justify-self: start; align-self: start; display: inline-flex; align-items: baseline; gap: 0; inline-size: auto; block-size: auto; margin: 12px 0 0; padding: 9px 18px 10px; border-radius: 999px; }
+  .t22-stamp small { font-size: 0.9375rem; line-height: 1.2; }
+  .t22-stamp small span { display: inline; }
+  .t22-stamp b { font-size: 1.0625rem; line-height: 1.2; }
+  .t22-dev { grid-row: 4; }
+  .t22-cta { grid-row: 5; }
+}
+@media (max-width: 699px) {
+  .top.top22 { --t22-range: 2200px; } /* もっとゆっくり流す（200px 送っても写真が写っている） */
+  /* 0 を2割小さくして、上の行を「制作費」のすぐ上へ下ろす */
+  .top.top22 .t22-h { --z: 28vw; --k: 15.8vw; }
+  .t22-main { margin-block-start: calc(var(--z) * 0.26)/*r4*/; }
+  .t22-price .n { font-size: 14.6vw; }
+  .t22-dev { margin-block-start: 20px; }
+}
+@media (max-width: 359px) {
+  .t22-stamp { margin: 10px 0 0; }
+  .t22-stamp small { font-size: 0.875rem; } .t22-stamp b { font-size: 1rem; }
+  .t22-dev { margin-block-start: 16px; }
+}
+@media (min-width: 700px) and (max-width: 1099px) {
+  .t22-in { grid-template-rows: auto auto auto auto; }
+  .t22-obi { margin-inline-end: 0; padding-inline-end: 20px; }
+  .t22-stamp { margin: 12px 0 0; }
+  .t22-cta { grid-row: 4; }
+  .t22-dev { grid-row: 1 / span 4; }
+}
+/* 900px から上: スマホの絵2台を上げて白い段へのはみ出しを減らし、2台の間を空ける（1つの塊に見えていた） */
+@media (min-width: 900px) {
+  .t22-dev { --ov: 36px; --lap: -10px; }
+}

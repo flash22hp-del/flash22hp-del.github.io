@@ -84,4 +84,56 @@
   showPanel(answers["業種"], false);
   render();
 
+  // 1画面目: 端末の中の見本を、送った量に合わせて上へ流す。
+  // CSS の scroll-driven animation が効くブラウザでは何もしない（v22.css が動かす）。効かないブラウザ（古い Safari・Firefox）だけここで同じ動きを出す。
+  // scroll は requestAnimationFrame で1コマに1回にまとめ、transform だけ書き換える。寸法は大きさが変わったときだけ測る
+  const startReel = () => {
+    const top = $(".top22");
+    const reels = $$(".t22-roll");
+    const calm = matchMedia("(prefers-reduced-motion: reduce)");
+    const hasCssTimeline = typeof CSS !== "undefined" && CSS.supports("animation-timeline: scroll()");
+    if (!top || reels.length === 0 || hasCssTimeline) return;
+    document.documentElement.classList.add("t22-js");
+    let range = 0;
+    let travels = [];
+    let isQueued = false;
+    let lastProgress = -1;
+    const measure = () => {
+      range = parseFloat(getComputedStyle(top).getPropertyValue("--t22-range")) || 720;
+      travels = reels.map((img) => Math.max(0, img.offsetHeight - img.parentElement.clientHeight));
+      lastProgress = -1;
+    };
+    const draw = () => {
+      isQueued = false;
+      const progress = calm.matches ? 0 : Math.min(1, Math.max(0, window.scrollY / range));
+      if (progress === lastProgress) return; // 1画面目を過ぎたあとは何も書かない
+      lastProgress = progress;
+      reels.forEach((img, i) => { img.style.transform = `translate3d(0, ${(-travels[i] * progress).toFixed(1)}px, 0)`; });
+    };
+    const queue = () => { if (!isQueued) { isQueued = true; requestAnimationFrame(draw); } };
+    const remeasure = () => { measure(); queue(); };
+    window.addEventListener("scroll", queue, { passive: true });
+    window.addEventListener("resize", remeasure, { passive: true });
+    reels.forEach((img) => { if (!img.complete) img.addEventListener("load", remeasure, { once: true }); });
+    calm.addEventListener?.("change", queue);
+    remeasure();
+  };
+  startReel();
+
+  // 下の固定の LINE の帯: 1画面目の「LINEで相談する」が見えている間は隠す（同じボタンが縦に2つ並ばないように）。
+  // IntersectionObserver が無いブラウザでは何もしない（帯は出たまま）
+  const startFixbar = () => {
+    const bar = $(".fixbar");
+    const go = $("#topGo");
+    if (!bar || !go || typeof IntersectionObserver === "undefined") return;
+    const setOff = (isOff) => bar.classList.toggle("is-off", isOff);
+    const r = go.getBoundingClientRect();
+    // ボタンが6割より多く見えたら帯を隠す。それより少ないときは帯が出て、見えかけのボタンは帯の下に隠れる（2つが同時に見えない）
+    const SHOWN = 0.6;
+    const seen = Math.min(r.bottom, window.innerHeight) - Math.max(r.top, 0);
+    setOff(seen >= r.height * SHOWN); // 最初の1コマから合わせる
+    new IntersectionObserver((entries) => entries.forEach((e) => setOff(e.intersectionRatio >= SHOWN)), { threshold: [SHOWN] }).observe(go);
+  };
+  startFixbar();
+
 })();
