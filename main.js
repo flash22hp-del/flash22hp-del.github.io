@@ -4,7 +4,11 @@
 (() => {
   const LINE_ADD = "https://line.me/R/ti/p/@667amiig"; // 友だち追加
   const LINE_ID = "%40667amiig"; // 公式 LINE の ID（@ は %40）
-  const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+  // お問い合わせフォームの受け取り先。空のときはメールアプリを開く（mailto）。URL を入れると、その URL へ fetch で POST する
+  const FORM_ENDPOINT = "";
+  const FORM_MAIL = "flash22hp@gmail.com";
+  const FORM_SUBJECT = "ホームページの相談（お問い合わせフォーム）";
+  const isMobile =/iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
   const val = (b) => b.textContent.replace(/​/g, "").trim(); // BudouX の区切り（ゼロ幅スペース）を除く
@@ -135,5 +139,79 @@
     new IntersectionObserver((entries) => entries.forEach((e) => setOff(e.intersectionRatio >= SHOWN)), { threshold: [SHOWN] }).observe(go);
   };
   startFixbar();
+
+  // お問い合わせフォーム: 必須が空なら欄の下に注意を出す。そろっていれば、項目を並べた文でメールアプリを開く（FORM_ENDPOINT があれば POST）
+  const startForm = () => {
+    const form = $("#fForm");
+    if (!form) return;
+    const status = $("#fStatus");
+    const copyMail = $("#fCopy");
+    const COPY_MAIL_LABEL = copyMail.textContent;
+    const FIELDS = [
+      { id: "fName", label: "お名前", isRequired: true },
+      { id: "fShop", label: "お店・会社の名前", isRequired: false },
+      { id: "fMail", label: "メールアドレス", isRequired: true },
+      { id: "fTel", label: "電話番号", isRequired: false },
+      { id: "fBody", label: "ご相談の内容", isRequired: true },
+    ];
+    const MAIL_SHAPE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    const read = () => FIELDS.map((f) => ({ ...f, el: $(`#${f.id}`), value: $(`#${f.id}`).value.trim() }));
+    const problem = (f) => {
+      if (f.isRequired && f.value === "") return "入力してください";
+      if (f.id === "fMail" && !MAIL_SHAPE.test(f.value)) return "メールアドレスの形を確かめてください";
+      return "";
+    };
+    const show = (f, text) => {
+      const err = $(`#${f.id}Err`);
+      if (err) err.textContent = text;
+      if (text) f.el.setAttribute("aria-invalid", "true"); else f.el.removeAttribute("aria-invalid");
+    };
+    const bodyText = (fields) => fields.filter((f) => f.value !== "")
+      .map((f) => (f.id === "fBody" ? `${f.label}：\n${f.value}` : `${f.label}：${f.value}`)).join("\n");
+    const mailtoUrl = (fields) =>
+      `mailto:${FORM_MAIL}?subject=${encodeURIComponent(FORM_SUBJECT)}&body=${encodeURIComponent(bodyText(fields).replace(/\r?\n/g, "\r\n"))}`;
+    const openMail = (url) => { // 文字のリンクを押したのと同じ形で開く
+      const a = document.createElement("a");
+      a.href = url;
+      a.hidden = true;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    };
+    const post = async (fields) => {
+      const data = Object.fromEntries(fields.map((f) => [f.label, f.value]));
+      const res = await fetch(FORM_ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify({ subject: FORM_SUBJECT, ...data }) });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    };
+
+    form.noValidate = true; // 注意は欄の下に自分で出す（JS が動かないときはブラウザの必須チェックが働く）
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const fields = read();
+      const problems = fields.map((f) => ({ f, text: problem(f) }));
+      problems.forEach(({ f, text }) => show(f, text));
+      const firstBad = problems.find(({ text }) => text);
+      status.textContent = "";
+      if (firstBad) { firstBad.f.el.focus(); return; }
+      if (!FORM_ENDPOINT) { openMail(mailtoUrl(fields)); return; }
+      try {
+        await post(fields);
+        form.reset();
+        status.textContent = "送信しました。";
+      } catch {
+        status.textContent = "送信できませんでした。メールアプリを開きます。";
+        openMail(mailtoUrl(fields));
+      }
+    });
+    FIELDS.forEach((f) => $(`#${f.id}`).addEventListener("input", (e) => { // 直したら注意を消す
+      if (e.target.hasAttribute("aria-invalid")) show({ ...f, el: e.target }, "");
+    }));
+    copyMail.addEventListener("click", async () => {
+      try { await navigator.clipboard.writeText(copyMail.dataset.mail); copyMail.textContent = "コピーしました"; }
+      catch { copyMail.textContent = "コピーできませんでした"; }
+      setTimeout(() => { copyMail.textContent = COPY_MAIL_LABEL; }, 2400);
+    });
+  };
+  startForm();
 
 })();

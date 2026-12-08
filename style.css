@@ -2586,3 +2586,109 @@ body { color: var(--ink); }
 @media (min-width: 900px) {
   .t22-dev { --ov: 36px; --lap: -10px; }
 }
+/* ==== v23（2026-12-08）: スマホで見た人の指摘5点 ====
+   1 お悩みの板  2 LINE のボタンの厚み  3 帯にメールと入口  4 お問い合わせフォーム  5 締めにメールの板と入口
+   古い指定が深いので、段に付けた class（worry23・band23・ask23・hd23・form23）で勝つ */
+
+/* ---- 1. お悩み: 薄い線の箱をやめて、薄い黄の板＋墨の丸に黄のチェック ---- */
+.worry23 .worry-list { gap: 12px; grid-auto-rows: 1fr; }
+.worry23 .worry-list li { grid-template-columns: 40px minmax(0, 1fr); column-gap: 12px; align-items: center; padding: 16px 14px; background: #fff0a6; border: 0; border-radius: 14px; box-shadow: inset 0 -3px 0 #f2d95c; }
+.worry23 .worry-list .ic { inline-size: 40px; block-size: 40px; padding: 8px; background: var(--ink); color: var(--yellow); border-radius: 50%; }
+.worry23 .worry-list p { font-size: 1.125rem !important; font-weight: 800 !important; line-height: 1.5; color: var(--ink); font-feature-settings: "palt"; letter-spacing: 0.01em; }
+@media (min-width: 761px) {
+  .worry23 .worry-list { gap: 14px; }
+  .worry23 .worry-list li { grid-template-columns: 44px minmax(0, 1fr); column-gap: 16px; padding: 18px 24px 20px 20px; }
+  .worry23 .worry-list .ic { inline-size: 44px; block-size: 44px; padding: 9px; }
+  .worry23 .worry-list p { font-size: 1.25rem !important; }
+}
+
+/* ---- 2. LINE のボタン: 下の縁に濃い緑の段・薄い落ち影・押すと沈む・右端に「›」 ---- */
+a.btn--line { position: relative; border-radius: 12px; background: #007a37; color: #fff; font-weight: 800 !important; box-shadow: 0 4px 0 #005c2a, 0 12px 18px -8px rgba(0, 60, 26, 0.55) !important; transform: none; transition: transform 100ms ease-out, box-shadow 100ms ease-out !important; }
+a.btn--line::after { content: ""; position: absolute; inset-block-start: 50%; inset-inline-end: 22px; inline-size: 10px; block-size: 10px; margin-block-start: -6px; border-block-start: 3px solid currentColor; border-inline-end: 3px solid currentColor; border-radius: 1px; transform: rotate(45deg); }
+a.btn--line.btn--l, a#qSend.btn--line { min-block-size: 64px; font-size: max(1.125rem, min(1.25rem, 5.4vw)) !important; padding-inline: 38px !important; }
+@media (min-width: 761px) { a.btn--line.btn--l, a#qSend.btn--line { min-block-size: 68px; font-size: 1.375rem !important; padding-inline: 52px !important; } a.btn--line.btn--l::after, a#qSend.btn--line::after { inset-inline-end: 26px; inline-size: 11px; block-size: 11px; } }
+@media (hover: hover) { a.btn--line:hover { transform: translateY(1px) !important; box-shadow: 0 3px 0 #005c2a, 0 9px 14px -8px rgba(0, 60, 26, 0.55) !important; } }
+a.btn--line:active { transform: translateY(4px) !important; box-shadow: 0 0 0 #005c2a, 0 2px 4px -2px rgba(0, 60, 26, 0.5) !important; }
+/* ヘッダーの小さいボタンは控えめに同じ作り */
+.hd23 a.hd-line { border-radius: 10px; padding-inline: 16px 30px; box-shadow: 0 3px 0 #005c2a !important; }
+.hd23 a.hd-line::after { inset-inline-end: 14px; inline-size: 7px; block-size: 7px; margin-block-start: -4px; border-width: 2px; }
+@media (hover: hover) { .hd23 a.hd-line:hover { box-shadow: 0 2px 0 #005c2a !important; } }
+.hd23 a.hd-line:active { transform: translateY(3px) !important; box-shadow: 0 0 0 #005c2a !important; }
+/* 画面下の固定の帯 */
+.fixbar a.fixbar-line { min-block-size: 56px; font-size: 1.125rem; box-shadow: 0 4px 0 #005c2a !important; }
+.fixbar a.fixbar-line:active { box-shadow: 0 0 0 #005c2a !important; }
+/* フォームに入力している間は、固定の帯を下げる（欄とキーボードの間をふさがない） */
+body:has(.f23 :focus) .fixbar { visibility: hidden; transform: translateY(100%); }
+
+/* ---- 入口の小さなボタン（帯・締め）: かんたん相談／お問い合わせフォーム ---- */
+.more23 { position: relative; display: inline-flex; align-items: center; min-block-size: 46px; padding: 0 34px 0 16px; border-radius: 8px; background: #fff; color: var(--ink); font: 800 0.9375rem/1.2 var(--font-head); text-decoration: none; white-space: nowrap; box-shadow: 0 2px 0 rgba(32, 33, 31, 0.22); transition: transform 100ms ease-out, box-shadow 100ms ease-out; }
+.more23::after { content: ""; position: absolute; inset-block-start: 50%; inset-inline-end: 15px; inline-size: 7px; block-size: 7px; margin-block-start: -4px; border-block-start: 2px solid currentColor; border-inline-end: 2px solid currentColor; transform: rotate(45deg); }
+.more23:active { transform: translateY(2px); box-shadow: 0 0 0 rgba(32, 33, 31, 0.22); }
+
+/* ---- 3. 黄色の帯 ---- */
+.band23 .band-more { display: flex; flex-wrap: wrap; gap: 10px; margin-block-start: 6px; }
+.band23 .band-co { flex-wrap: wrap; }
+.band23 .band-co a { overflow-wrap: anywhere; }
+
+/* ---- 5. 締め: メールの板と入口 ---- */
+.ask23 .ask-mail-a { display: flex; align-items: center; justify-content: center; gap: 8px; font: 800 min(1.375rem, 5.6vw)/1.3 var(--font-head); letter-spacing: 0.01em; color: var(--ink); }
+.ask23 .ask-mail-a .ic { flex: none; inline-size: 24px; block-size: 24px; }
+.ask23 .ask-mail { padding-block: 14px 16px; }
+.ask23 .ask-more { display: flex; flex-wrap: wrap; gap: 10px; margin-block-start: 4px; }
+.ask23 .more23 { background: transparent; color: #fff; box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.7); }
+.ask23 .more23:active { box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.7); }
+@media (min-width: 761px) { .ask23 .ask-mail-a { font-size: 1.5rem; } }
+
+/* ---- 5. ヘッダーの nav: スマホは「見本」「料金」「お問い合わせ」 ---- */
+@media (min-width: 761px) and (max-width: 1023px) { .hd23 .hd-nav a[href="#soudan"], .hd23 .hd-nav a[href="#faq"] { display: none; } }
+@media (max-width: 380px) { .hd23 .hd-nav a { padding-inline: 7px; } .hd23 .hd-nav { margin-inline-end: -7px; gap: 0; } .hd23 { gap: 6px; } }
+
+/* ---- 4. お問い合わせフォーム ---- */
+.form23 { background: #f4f4ef; padding: clamp(64px, 8vw, 112px) 20px clamp(72px, 9vw, 128px); scroll-margin-block-start: 64px; }
+.form23-in { max-inline-size: 800px; margin-inline: auto; }
+.form23 h2 { margin: 0 0 clamp(24px, 3vw, 40px); text-align: center; font: 700 clamp(1.75rem, 1.2rem + 1.7vw, 2.5rem)/1.4 var(--font-head); letter-spacing: 0.01em; color: var(--ink); }
+.form23 h2::before { content: "メール"; display: block; inline-size: fit-content; margin: 0 auto 16px; padding: 7px 16px; border-radius: 999px; background: var(--yellow); color: var(--ink); font: 700 0.8125rem/1 var(--font-head); letter-spacing: 0.06em; }
+.f23 { padding: clamp(24px, 4.4vw, 48px) clamp(16px, 4.4vw, 48px) clamp(28px, 4.4vw, 48px); border-radius: 20px; background: #fff; box-shadow: 0 2px 4px rgba(40, 38, 20, 0.04), 0 18px 44px rgba(40, 38, 20, 0.1); }
+.f23-grid { display: grid; gap: 22px 24px; }
+.f23-row { display: grid; align-content: start; gap: 8px; min-inline-size: 0; }
+.f23 label { display: flex; align-items: center; gap: 8px; font: 800 1rem/1.4 var(--font-head); color: var(--ink); }
+.f23-req { flex: none; padding: 4px 8px; border-radius: 4px; background: var(--ink); color: var(--yellow); font: 800 0.8125rem/1 var(--font-head); letter-spacing: 0.04em; }
+.f23 input:not([type="hidden"]), .f23 textarea { box-sizing: border-box; inline-size: 100%; min-block-size: 56px; margin: 0; padding: 0 16px; border: 1.5px solid #85887f; border-radius: 10px; background: #fff; color: var(--ink); font: 500 max(16px, 1rem)/1.5 var(--font-body, inherit); appearance: none; -webkit-appearance: none; }
+.f23 textarea { display: block; min-block-size: 168px; padding-block: 14px; line-height: 1.7; resize: vertical; }
+.f23 input:focus-visible, .f23 textarea:focus-visible { outline: 3px solid var(--yellow); outline-offset: 0; border-color: var(--ink); }
+.f23 [aria-invalid="true"] { border-color: #b3261e; border-width: 2px; background: #fff7f6; }
+.f23-err { margin: 0; color: #b3261e; font: 700 0.9375rem/1.5 var(--font-head); }
+.f23-err:empty { display: none; }
+.f23-act { display: grid; justify-items: center; gap: 12px; margin-block-start: 28px; text-align: center; }
+.f23-send { position: relative; display: flex; align-items: center; justify-content: center; gap: 10px; inline-size: 100%; max-inline-size: 440px; min-block-size: 64px; margin-block-end: 6px; padding: 0 38px; border: 0; border-radius: 12px; background: var(--ink); color: #fff; font: 800 max(1.125rem, min(1.25rem, 5.4vw))/1.2 var(--font-head); cursor: pointer; box-shadow: 0 4px 0 #000, 0 12px 18px -8px rgba(0, 0, 0, 0.5); transition: transform 100ms ease-out, box-shadow 100ms ease-out; }
+.f23-send .ic { flex: none; color: var(--yellow); }
+.f23-send::after { content: ""; position: absolute; inset-block-start: 50%; inset-inline-end: 22px; inline-size: 10px; block-size: 10px; margin-block-start: -6px; border-block-start: 3px solid var(--yellow); border-inline-end: 3px solid var(--yellow); border-radius: 1px; transform: rotate(45deg); }
+@media (hover: hover) { .f23-send:hover { transform: translateY(1px); box-shadow: 0 3px 0 #000, 0 9px 14px -8px rgba(0, 0, 0, 0.5); } }
+.f23-send:active { transform: translateY(4px); box-shadow: 0 0 0 #000, 0 2px 4px -2px rgba(0, 0, 0, 0.5); }
+.f23-send:focus-visible, .f23-copy:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
+.f23-status { margin: 0; color: var(--ink); font: 700 1rem/1.6 var(--font-head); }
+.f23-status:empty { display: none; }
+.f23-note { margin: 0; max-inline-size: 34em; color: var(--c-sub); font-size: 0.9375rem; line-height: 1.75; }
+.f23-note a, .f23-priv a { color: var(--ink); font-weight: 700; text-underline-offset: 3px; overflow-wrap: anywhere; }
+.f23-copy { min-block-size: 44px; padding: 0 18px; border: 1.5px solid var(--ink); border-radius: 8px; background: #fff; color: var(--ink); font: 700 0.9375rem/1.2 var(--font-head); cursor: pointer; }
+.f23-copy:active { transform: translateY(1px); }
+.f23-priv { margin: 8px 0 0; padding-block-start: 16px; inline-size: 100%; border-block-start: 1px solid #e4e4dc; color: var(--c-sub); font-size: 0.875rem; line-height: 1.75; }
+@media (min-width: 761px) {
+  .f23-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .f23-row--wide { grid-column: 1 / -1; }
+  .f23-send { min-block-size: 68px; font-size: 1.375rem; }
+}
+
+/* ---- 2周目の直し ---- */
+/* 入口の2つのボタンをスマホで1行に並べる */
+@media (max-width: 760px) { .more23 { min-block-size: 44px; padding: 0 28px 0 13px; font-size: 0.875rem; } .more23::after { inset-inline-end: 12px; } .band23 .band-more, .ask23 .ask-more { gap: 8px; } }
+/* 締め（PC）: LINE のボタン・電話の板・メールの板の幅をそろえる */
+@media (min-width: 761px) { .ask23 .ask-tel, .ask23 .go .btn--l { box-sizing: border-box; inline-size: min(100%, 400px); justify-self: start; } .ask23 .go { justify-content: flex-start; } }
+@media (min-width: 761px) { .ask23 .ask-copy > .go { inline-size: min(100%, 400px); } .ask23 .go a.btn--line.btn--l { inline-size: 100% !important; } }
+/* かんたん相談の送るボタン: スマホは言葉が長い（「この文でLINEを開く」）ので、狭い幅では言葉を左へ寄せて「›」と重ねない */
+@media (max-width: 400px) { a#qSend.btn--line { padding-inline: 12px 36px !important; } a#qSend.btn--line::after { inset-inline-end: 16px; } }
+@media (max-width: 400px) { .form23 h2 { font-size: min(1.75rem, 8.2vw); } .f23-send { padding-inline: 12px 36px; white-space: nowrap; } .f23-send::after { inset-inline-end: 16px; } }
+/* お悩み: 狭い幅は丸を小さくして、文の幅を確保する（語の途中で折れないように） */
+@media (max-width: 360px) { .worry23 .worry-list li { grid-template-columns: 32px minmax(0, 1fr); column-gap: 10px; padding: 14px 10px 16px 12px; } .worry23 .worry-list .ic { inline-size: 32px; block-size: 32px; padding: 6px; } .worry23 .worry-list p { letter-spacing: 0; } }
+/* 締めの写真の上の余白が段の外へ抜けて、フォームの段との間に白い帯が出ていたのを止める */
+.ask23 { display: flow-root; }
