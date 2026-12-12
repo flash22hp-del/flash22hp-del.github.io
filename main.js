@@ -5,7 +5,7 @@
   const LINE_ADD = "https://line.me/R/ti/p/@667amiig"; // 友だち追加
   const LINE_ID = "%40667amiig"; // 公式 LINE の ID（@ は %40）
   // お問い合わせフォームの受け取り先。空のときはメールアプリを開く（mailto）。URL を入れると、その URL へ fetch で POST する
-  const FORM_ENDPOINT = "";
+  const FORM_ENDPOINT = "https://ssgform.com/s/cqG44TTNPp4W";
   const FORM_MAIL = "flash22hp@gmail.com";
   const FORM_SUBJECT = "ホームページの相談（お問い合わせフォーム）";
   const isMobile =/iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
@@ -194,15 +194,17 @@
       status.textContent = "";
       if (firstBad) { firstBad.f.el.focus(); return; }
       if (!FORM_ENDPOINT) { openMail(mailtoUrl(fields)); return; }
-      try {
-        await post(fields);
-        form.reset();
-        status.textContent = "送信しました。";
-      } catch {
-        status.textContent = "送信できませんでした。メールアプリを開きます。";
-        openMail(mailtoUrl(fields));
-      }
+      // 送信先（SSGform）がある: ふつうのフォーム送信で POST する（送信後は SSGform が ?sent=1#toiawase に戻す）
+      status.textContent = "送信しています…";
+      form.submit();
     });
+    // SSGform から戻ってきたとき（?sent=1）は「送信しました」を出して、フォームの位置まで送る
+    if (new URLSearchParams(location.search).get("sent") === "1") {
+      status.textContent = "送信しました。15時〜24時（土日祝は12時〜）の間にお返事します。";
+      form.reset();
+      const sec = $("#toiawase");
+      if (sec) setTimeout(() => sec.scrollIntoView({ block: "start" }), 300);
+    }
     FIELDS.forEach((f) => $(`#${f.id}`).addEventListener("input", (e) => { // 直したら注意を消す
       if (e.target.hasAttribute("aria-invalid")) show({ ...f, el: e.target }, "");
     }));
