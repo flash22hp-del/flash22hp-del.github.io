@@ -51,6 +51,8 @@
       if (!v.offsetParent) continue;   // スマホで隠している列は読み込まない
       const url = await load(v.dataset.src);
       v.addEventListener("loadedmetadata", () => { try { v.currentTime = +v.dataset.start || 0; } catch (err) { /* 位置を動かせなくても頭から流す */ } v.play().catch(() => {}); }, { once: true });
+      // HTML の preload="none" のままだと、本番（ファイルを直接流す）では読み込みが始まらず再生されない（12/19 公開直後に判明。下見の置き場は blob なので素通りしていた）
+      v.preload = "auto";
       v.src = url;
     }
   }, { rootMargin: "400px 0px" });
