@@ -88,41 +88,50 @@
   showPanel(answers["業種"], false);
   render();
 
-  // 1画面目: 端末の中の見本を、送った量に合わせて上へ流す。
-  // CSS の scroll-driven animation が効くブラウザでは何もしない（v22.css が動かす）。効かないブラウザ（古い Safari・Firefox）だけここで同じ動きを出す。
-  // scroll は requestAnimationFrame で1コマに1回にまとめ、transform だけ書き換える。寸法は大きさが変わったときだけ測る
-  const startReel = () => {
-    const top = $(".top22");
-    const reels = $$(".t22-roll");
-    const calm = matchMedia("(prefers-reduced-motion: reduce)");
-    const hasCssTimeline = typeof CSS !== "undefined" && CSS.supports("animation-timeline: scroll()");
-    if (!top || reels.length === 0 || hasCssTimeline) return;
-    document.documentElement.classList.add("t22-js");
-    let range = 0;
-    let travels = [];
-    let isQueued = false;
-    let lastProgress = -1;
-    const measure = () => {
-      range = parseFloat(getComputedStyle(top).getPropertyValue("--t22-range")) || 720;
-      travels = reels.map((img) => Math.max(0, img.offsetHeight - img.parentElement.clientHeight));
-      lastProgress = -1;
-    };
-    const draw = () => {
-      isQueued = false;
-      const progress = calm.matches ? 0 : Math.min(1, Math.max(0, window.scrollY / range));
-      if (progress === lastProgress) return; // 1画面目を過ぎたあとは何も書かない
-      lastProgress = progress;
-      reels.forEach((img, i) => { img.style.transform = `translate3d(0, ${(-travels[i] * progress).toFixed(1)}px, 0)`; });
-    };
-    const queue = () => { if (!isQueued) { isQueued = true; requestAnimationFrame(draw); } };
-    const remeasure = () => { measure(); queue(); };
-    window.addEventListener("scroll", queue, { passive: true });
-    window.addEventListener("resize", remeasure, { passive: true });
-    reels.forEach((img) => { if (!img.complete) img.addEventListener("load", remeasure, { once: true }); });
-    calm.addEventListener?.("change", queue);
-    remeasure();
+  // v7（2026-12-19）の動き。動きを止める設定の人には、最初から全部出しておく（CSS 側で隠さない）
+  // 1) スクロールで出てくる。一度出たらそのまま
+  const startReveal = () => {
+    const items = $$(".rv, .rv-ph");
+    if (typeof IntersectionObserver === "undefined") { items.forEach((el) => el.classList.add("in")); return; }
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+    }, { rootMargin: "0px 0px -8% 0px" });
+    items.forEach((el) => io.observe(el));
+    // 幕を開けて出す写真は、近づいた時点で読み込みを始める（幕が閉じている間は遅延読み込みが動かないことがある。JOKER v6 で判明）
+    const pre = new IntersectionObserver((entries) => {
+      for (const e of entries) if (e.isIntersecting) { e.target.querySelectorAll('img[loading="lazy"]').forEach((i) => { i.loading = "eager"; }); pre.unobserve(e.target); }
+    }, { rootMargin: "0px 0px 900px 0px" });
+    $$(".rv-ph, .pages").forEach((el) => pre.observe(el)); // 実績の5ページは横に流す列なので、横に隠れた分も近づいたら読み込む
   };
-  startReel();
+  startReveal();
+
+  // 2) PC の頭: 少し下がったら墨の地を敷く。下へ読み進めている間は隠し、上へ戻ると出す
+  const startHead = () => {
+    const head = $(".hd");
+    if (!head) return;
+    let last = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      head.classList.toggle("is-solid", y > 80);
+      if (Math.abs(y - last) > 6) { head.classList.toggle("is-away", y > last && y > 500); last = y; }
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    head.addEventListener("focusin", () => head.classList.remove("is-away")); // キーボードで頭のリンクに来たら出す
+    onScroll();
+  };
+  startHead();
+
+  // 3) 1画面目の見本の壁と、流れる英字: 止めるボタン（押すと止まる・もう一度押すと動く）
+  const startWallStop = () => {
+    const btn = $("#wallStop");
+    if (!btn) return;
+    btn.addEventListener("click", () => { // 名前は変えず、押した状態（aria-pressed）で伝える
+      const stop = !document.documentElement.classList.contains("is-still");
+      document.documentElement.classList.toggle("is-still", stop);
+      btn.setAttribute("aria-pressed", String(stop));
+    });
+  };
+  startWallStop();
 
   // 下の固定の LINE の帯: 1画面目の「LINEで相談する」が見えている間は隠す（同じボタンが縦に2つ並ばないように）。
   // IntersectionObserver が無いブラウザでは何もしない（帯は出たまま）
