@@ -541,6 +541,9 @@ a:focus-visible, .btn:focus-visible { outline: 3px solid var(--deep); outline-of
   .sticky-cta .btn--line::before { inline-size: 18px; block-size: 16px; }
 }
 @media (max-width: 359px) { .sticky-cta .btn { font-size: 0.8125rem; } .sticky-cta .btn--line::before { display: none; } }
+/* 2026-12-22: 360〜374px で LINE のボタンが2行に折れていた。320px で「（税込）／から」と料金の名前の折れ方が不ぞろいだった */
+@media (min-width: 360px) and (max-width: 374px) { .sticky-cta .btn { padding-inline: 6px; font-size: 0.875rem; } }
+@media (max-width: 359px) { .nv-hero-price-k { display: table; margin: 0 0 6px; } .nv-hero-price-u { white-space: nowrap; } .nv-tier-name { flex-basis: 100%; } }
 
 /* 見本の知らせ */
 .toast { position: fixed; left: 50%; bottom: calc(var(--sticky-h) + 24px); transform: translate(-50%, 20px); z-index: 60; inline-size: max-content; max-inline-size: calc(100% - 32px); padding: 12px 20px; border-radius: 14px; background: #2a1318; color: #fff; font-size: var(--fs-small); line-height: 1.6; text-align: center; opacity: 0; pointer-events: none; transition: opacity 250ms ease-out, transform 250ms ease-out; }

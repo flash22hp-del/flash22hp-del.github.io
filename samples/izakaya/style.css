@@ -434,7 +434,7 @@ a:focus-visible, button:focus-visible, .btn:focus-visible { outline: 3px solid v
 .hy-foot p { max-inline-size: none; }
 .hy-foot p + p { margin-block-start: 8px; }
 .hy-foot-name { display: flex; align-items: center; gap: 12px; color: #fff; font-family: var(--font-head); font-weight: 800; font-size: 1.250rem; }
-.hy-foot-sample a { display: inline-block; }
+.hy-foot-sample a { display: inline-block; padding-block: 9px; }
 .hy-foot-name + p { margin-block-start: 16px; }
 
 /* スマホの固定の帯・見本の知らせ */

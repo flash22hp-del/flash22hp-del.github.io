@@ -101,7 +101,9 @@ h1,h2,h3{font-weight:900;line-height:1.4;letter-spacing:.02em;font-feature-setti
 .fv-yen .m{font-size:18px;font-weight:900}
 .fv-yen .n{font-size:clamp(36px,11.5vw,60px);line-height:.95;white-space:nowrap}
 .fv-yen .y{font-size:22px;font-weight:900}
-.fv-yen .t{grid-column:1/-1;font-size:13px;font-weight:700;margin-top:6px;color:var(--on-ink)}
+.fv-yen .t{grid-column:1/-1;font-size:13px;font-weight:700;margin-top:6px;color:var(--on-ink);white-space:normal}
+.fv-yen .bx{white-space:nowrap}
+@media (min-width:360px) and (max-width:374px){.fv-yen .n{font-size:39px}}
 .fv-stamp{flex:none;display:grid;place-items:center;align-content:center;width:92px;height:92px;border-radius:50%;background:var(--yellow);color:var(--ink);text-align:center;line-height:1.25;box-shadow:0 0 0 4px var(--ink),0 0 0 6px var(--yellow)}
 .fv-stamp small{display:grid;font-size:11.5px;font-weight:900;letter-spacing:0;line-height:1.45}
 .fv-stamp b{font-size:26px;line-height:1.45}
@@ -122,10 +124,11 @@ h1,h2,h3{font-weight:900;line-height:1.4;letter-spacing:.02em;font-feature-setti
   .fv-sub{font-size:14px}
   .fv-k,.fv-e{font-size:36px}
   .fv-z{font-size:96px}
-  .fv-yen .n{font-size:34px}
+  .fv-yen .n{font-size:32px}
   .fv-stamp{width:80px;height:80px}
   .fv-stamp b{font-size:22px}
-  .fv-live strong{font-size:14px}
+  .fv-live strong{font-size:13px}
+  .fv-live strong i{margin-right:6px}
 }
 
 /* 帯: 流れる英字 */
@@ -578,3 +581,6 @@ h1,h2,h3{font-weight:900;line-height:1.4;letter-spacing:.02em;font-feature-setti
 }
 /* 1024px 前後の かんたん相談 は列が細く、選択肢4つが 3＋1 に割れる → 2×2 にそろえる（2026-12-20 審査） */
 @media (min-width:900px) and (max-width:1199px){.q-list{display:grid;grid-template-columns:repeat(2,max-content)}}
+
+/* 2026-12-22: 900〜1023px は3列だと文字の欄が 96px しかなく「お店の紹介／文」「商／品など」と割れていた → 2列 */
+@media (min-width:900px) and (max-width:1023px){.send-list{grid-template-columns:repeat(2,minmax(0,1fr))}}

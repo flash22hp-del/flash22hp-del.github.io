@@ -262,6 +262,9 @@ a:focus-visible,summary:focus-visible{outline:3px solid currentColor;outline-off
 .room .room-main{border-radius:0}
 .room figcaption{position:absolute;left:10px;bottom:10px;max-width:calc(100% - 20px);padding:5px 12px;border-radius:10px;background:rgba(13,14,17,.82);color:#fff;font-size:12.5px;font-weight:700;line-height:1.5}
 .room-main figcaption{left:var(--gutter);bottom:14px;font-size:13.5px}
+/* 小さい2枚の説明文: スマホでは札の余白を詰めて「（顔はぼかしています）」を札の中に収める。360px 未満は2列だと入らないので1列（2026-12-22 幅320で文字が切れていた） */
+@media (max-width:899px){.room-sub figcaption{left:6px;bottom:6px;max-width:calc(100% - 12px);padding:4px 7px;font-size:12px}}
+@media (max-width:359px){.room{grid-template-columns:minmax(0,1fr)}.lr-t{font-size:15.5px}}
 
 /* ---------- 場所: チップの青に、店の情報と駅からの写真3枚 ---------- */
 .mini-route{display:grid;gap:12px}
