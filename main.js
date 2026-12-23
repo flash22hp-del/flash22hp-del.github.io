@@ -211,8 +211,7 @@
     if (new URLSearchParams(location.search).get("sent") === "1") {
       status.textContent = "送信しました。15時〜24時（土日祝は12時〜）の間にお返事します。";
       form.reset();
-      const sec = $("#toiawase");
-      if (sec) setTimeout(() => sec.scrollIntoView({ block: "start" }), 300);
+      setTimeout(() => status.scrollIntoView({ block: "center" }), 300); // 「送信しました」は送信ボタンの下。段の頭へ送ると、スマホでは画面の外になる（2026-12-23）
     }
     FIELDS.forEach((f) => $(`#${f.id}`).addEventListener("input", (e) => { // 直したら注意を消す
       if (e.target.hasAttribute("aria-invalid")) show({ ...f, el: e.target }, "");

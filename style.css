@@ -101,7 +101,7 @@ h1,h2,h3{font-weight:900;line-height:1.4;letter-spacing:.02em;font-feature-setti
 .fv-yen .m{font-size:18px;font-weight:900}
 .fv-yen .n{font-size:clamp(36px,11.5vw,60px);line-height:.95;white-space:nowrap}
 .fv-yen .y{font-size:22px;font-weight:900}
-.fv-yen .t{grid-column:1/-1;font-size:13px;font-weight:700;margin-top:6px;color:var(--on-ink);white-space:normal}
+.fv-yen .t{display:block;grid-column:1/-1;font-size:13px;font-weight:700;margin-top:6px;color:var(--on-ink);white-space:normal}
 .fv-yen .bx{white-space:nowrap}
 @media (min-width:360px) and (max-width:374px){.fv-yen .n{font-size:39px}}
 .fv-stamp{flex:none;display:grid;place-items:center;align-content:center;width:92px;height:92px;border-radius:50%;background:var(--yellow);color:var(--ink);text-align:center;line-height:1.25;box-shadow:0 0 0 4px var(--ink),0 0 0 6px var(--yellow)}
@@ -483,7 +483,7 @@ h1,h2,h3{font-weight:900;line-height:1.4;letter-spacing:.02em;font-feature-setti
   .fv-yen .m{font-size:22px}
   .fv-yen .n{font-size:min(7vw,96px)}
   .fv-yen .y{font-size:30px}
-  .fv-yen .t{grid-column:auto;font-size:16px;margin:0 0 0 4px;color:#fff}
+  .fv-yen .t{display:inline;grid-column:auto;font-size:16px;margin:0 0 0 4px;color:#fff}
   .fv-stamp{width:124px;height:124px}
   .fv-stamp small{font-size:14px}
   .fv-stamp b{font-size:34px}
